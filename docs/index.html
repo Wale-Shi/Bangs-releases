@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="icon.png">
+<link rel="canonical" href="https://bangs.bearich.top/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Bangs">
+<meta property="og:title" content="Bangs 刘海">
+<meta property="og:description" content="Bangs 把 MacBook 的刘海变成 AI 编程的状态灯：Claude Code、Codex 跑完了、卡住了、在等你批准，扫一眼刘海就知道。">
+<meta property="og:url" content="https://bangs.bearich.top/">
+<meta property="og:image" content="https://bangs.bearich.top/og.png">
+<meta property="og:image:alt" content="Bangs 刘海：MacBook 刘海里的 AI 监工">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bangs 刘海">
+<meta name="twitter:description" content="Bangs 把 MacBook 的刘海变成 AI 编程的状态灯：Claude Code、Codex 跑完了、卡住了、在等你批准，扫一眼刘海就知道。">
+<meta name="twitter:image" content="https://bangs.bearich.top/og.png">
+<meta name="twitter:image:alt" content="Bangs 刘海：MacBook 刘海里的 AI 监工">
+<title>Bangs 刘海</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Bangs 把 MacBook 的刘海变成 AI 编程的状态灯：Claude Code、Codex 跑完了、卡住了、在等你批准，扫一眼刘海就知道。">
+<style>
+/* Layout: the top of the page is the top of a MacBook screen; the live notch hangs from it, everything else reads down from there. */
+:root {
+  --bg: #0B0B0D;          /* the screen at night */
+  --panel: #151518;
+  --line: #26262B;
+  --fg: #F2F1EE;
+  --body: #A9A8A4;
+  --soft: #6F6E6B;
+  --warn: #F5A623;        /* waiting for you */
+  --ok: #30C46C;          /* done */
+  --meet: #5494FF;        /* meeting countdown */
+  --wall: #1B1D22;
+  --button: #F2F1EE;
+  --button-fg: #0B0B0D;
+  --display: -apple-system, 'SF Pro Display', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --text: -apple-system, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --mono: 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #E8E9EC; --panel: #F6F6F7; --line: #D3D5DA; --fg: #121214; --body: #4D4E54; --soft: #85868C;
+    --warn: #D98A0B; --ok: #1E9E52; --meet: #2F6FE0; --wall: #D7DAE0; --button: #121214; --button-fg: #F6F6F7; color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #E8E9EC; --panel: #F6F6F7; --line: #D3D5DA; --fg: #121214; --body: #4D4E54; --soft: #85868C;
+  --warn: #D98A0B; --ok: #1E9E52; --meet: #2F6FE0; --wall: #D7DAE0; --button: #121214; --button-fg: #F6F6F7; color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.7 var(--text); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: clamp(30px, 5vw, 46px); line-height: 1.2; font-weight: 600; }
+.eyebrow { font-size: 14px; letter-spacing: 0.14em; color: var(--soft); text-transform: uppercase; }
+.lead { color: var(--body); font-size: clamp(17px, 2.2vw, 20px); max-width: 38em; }
+section { padding-block: clamp(64px, 10vw, 120px); }
+section + section { border-top: 1px solid var(--line); }
+
+/* Hero: the notch hangs from the very top of the page. */
+.hero { position: relative; padding-block: 0 clamp(56px, 9vw, 110px); text-align: center; overflow: hidden; }
+.hang { position: relative; height: 205px; display: flex; justify-content: center; align-items: flex-start; }
+.hang .live { position: relative; }
+.state { margin-top: 18px; height: 26px; font-size: 15px; color: var(--soft); }
+.state b { font-weight: 600; }
+.hero h1 { margin-top: 22px; font-size: clamp(40px, 8vw, 78px); line-height: 1.12; font-weight: 600; }
+.hero h1 span { color: var(--warn); }
+.hero .lead { margin: 22px auto 0; }
+.cta { margin-top: 34px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border-radius: 999px; font-weight: 600; font-size: 17px; text-decoration: none; border: 1px solid var(--line); }
+.btn.primary { background: var(--button); color: var(--button-fg); border-color: var(--button); }
+.btn:focus-visible { outline: 2px solid var(--meet); outline-offset: 3px; }
+.meta { margin-top: 18px; font-size: 14px; color: var(--soft); }
+
+/* Pain points. */
+.pains { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+.pain { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 26px; }
+.pain b { display: block; font-size: 20px; }
+.pain span { display: block; margin-top: 8px; color: var(--body); }
+
+/* The live state switcher. */
+.switch { margin-top: 40px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.stagebox { position: relative; border-radius: 26px; background: var(--wall); border: 1px solid var(--line); height: 240px; overflow: hidden; display: flex; justify-content: center; }
+.tabs { display: flex; flex-direction: column; gap: 10px; }
+.tab { text-align: left; font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px 20px; cursor: pointer; }
+.tab b { display: block; font-size: 18px; }
+.tab span { display: block; color: var(--body); font-size: 15px; }
+.tab[aria-pressed="true"] { border-color: var(--fg); }
+.tab:focus-visible { outline: 2px solid var(--meet); outline-offset: 2px; }
+
+/* Demo video. */
+.demo { margin-top: 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: center; }
+.demo video { width: 100%; max-width: 420px; border-radius: 26px; border: 1px solid var(--line); background: #000; justify-self: center; }
+.ticks { margin: 20px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.ticks li { padding-left: 26px; position: relative; color: var(--body); }
+.ticks li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 10px; height: 10px; border-radius: 50%; background: var(--warn); }
+
+/* Toolbox. */
+.tools { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tool { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 24px; }
+.tool svg { width: 34px; height: 34px; fill: none; stroke: var(--fg); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.tool b { display: block; margin-top: 12px; font-size: 19px; }
+.tool span { display: block; margin-top: 4px; color: var(--body); font-size: 15px; }
+kbd { font-family: var(--mono); font-size: 0.9em; padding: 1px 6px; border-radius: 6px; border: 1px solid var(--line); }
+
+/* Details. */
+.details { margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.detail { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 24px; display: flex; gap: 20px; align-items: center; }
+.detail .v { flex: none; width: 150px; height: 70px; border-radius: 14px; background: var(--wall); display: flex; justify-content: center; overflow: hidden; }
+.detail b { display: block; font-size: 18px; }
+.detail span { display: block; color: var(--body); font-size: 15px; }
+
+/* Agents. */
+.agents { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 18px 12px; }
+.agent { display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 14px; color: var(--body); text-align: center; }
+.agent i { width: 72px; height: 72px; border-radius: 18px; background: #000; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); }
+.agent img { width: 38px; height: 38px; object-fit: contain; }
+
+/* Download. */
+.get { background: var(--panel); border: 1px solid var(--line); border-radius: 28px; padding: clamp(28px, 5vw, 48px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+.steps { margin: 0; padding-left: 1.3em; color: var(--body); display: flex; flex-direction: column; gap: 10px; }
+.steps code { font-family: var(--mono); font-size: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 2px 6px; word-break: break-all; }
+footer { padding-block: 40px; color: var(--soft); font-size: 14px; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+@media (max-width: 760px) {
+  .switch, .demo, .get, .details { grid-template-columns: minmax(0, 1fr); }
+  .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hang { height: 190px; }
+}
+@media (max-width: 420px) { .tools { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hang" aria-hidden="true"><div class="live" id="hero-notch"></div></div>
+  <div class="wrap">
+    <div class="state" id="hero-state" aria-live="off"></div>
+    <h1>MacBook 刘海里的<br><span>AI 监工</span></h1>
+    <p class="lead">同时开着 Claude Code、Codex、Gemini 写代码？Bangs 把刘海变成它们的状态灯：谁在跑、谁跑完了、谁在等你批准，扫一眼就知道。</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/Wale-Shi/Bangs-releases/releases/latest">免费下载</a>
+      <a class="btn" href="#demo">看 16 秒演示</a>
+    </div>
+    <p class="meta">macOS 14 及以上 · Apple Silicon · 数据只在本机</p>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">为什么做它</div>
+      <h2>同时开 3 个 AI 写代码之后</h2>
+      <div class="pains">
+        <div class="pain"><b>来回切终端</b><span>就为了看一眼谁跑完了。</span></div>
+        <div class="pain"><b>它在等你，你不知道</b><span>回来才发现它卡在「要不要允许」，等了你 20 分钟。</span></div>
+        <div class="pain"><b>快开会了还在盯进度</b><span>注意力全被终端占着。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">收起时</div>
+      <h2>左边是谁，右边干得怎样</h2>
+      <p class="lead">刘海两侧尽量短，只放该告诉你的东西。点右边看看每种状态。</p>
+      <div class="switch">
+        <div class="stagebox" aria-hidden="true"><div id="switch-notch"></div></div>
+        <div class="tabs" role="group" aria-label="刘海的状态">
+          <button class="tab" type="button" id="tab-working" aria-pressed="true"><b>在跑</b><span>三根竖线依次伸缩</span></button>
+          <button class="tab" type="button" id="tab-asking" aria-pressed="false"><b>等你批准</b><span>竖线变橙</span></button>
+          <button class="tab" type="button" id="tab-done" aria-pressed="false"><b>跑完了</b><span>绿勾，点一下跳回终端</span></button>
+          <button class="tab" type="button" id="tab-meeting" aria-pressed="false"><b>快开会了</b><span>倒计时圈，最后 30% 变橙</span></button>
+          <button class="tab" type="button" id="tab-load" aria-pressed="false"><b>在跑，CPU 吃紧</b><span>四个点，每 25% 亮一个</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="wrap">
+      <div class="demo">
+        <div>
+          <div class="eyebrow">Agent 要权限时</div>
+          <h2>不用切回终端，在刘海里点「允许」</h2>
+          <ul class="ticks">
+            <li>看清它要执行的命令，再决定。</li>
+            <li>好几个请求同时来，自动排队。</li>
+            <li>在终端里处理了，刘海里的提醒也会自己收起。</li>
+            <li>跑完了刘海会叫你，还能看到它最后一句回复。</li>
+          </ul>
+        </div>
+        <video src="bangs-demo.mp4" poster="demo-poster.jpg" controls muted playsinline loop preload="metadata" aria-label="Bangs 演示视频"></video>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">展开时</div>
+      <h2>点开刘海，是个工具箱</h2>
+      <div class="tools">
+        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="10" width="36" height="46" rx="6"/><path d="M24 10V6h16v4M23 26h18M23 34h18M23 42h11"/></svg><b>剪贴板历史</b><span><kbd>⇧⌘V</kbd> 打开，打字搜索，回车粘贴到前台 App</span></div>
+        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 22V12h10M44 12h10v10M54 42v10H44M20 52H10V42"/><circle cx="32" cy="32" r="8"/></svg><b>截图</b><span>选区、窗口、滚动截图拼长图</span></div>
+        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 24l22-12 22 12-22 12z"/><path d="M10 34l22 12 22-12M10 44l22 12 22-12"/></svg><b>文件中转站</b><span>拖到刘海附近接住，再拖到任何地方</span></div>
+        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="14" width="44" height="40" rx="7"/><path d="M10 26h44M22 8v10M42 8v10"/><circle cx="40" cy="40" r="5"/></svg><b>日程提醒</b><span>开会前倒计时，识别会议链接一键入会</span></div>
+        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 24h30v12a15 15 0 0 1-30 0z"/><path d="M44 28h4a6 6 0 0 1 0 12h-5M22 8v8M30 8v8M38 8v8"/></svg><b>防休眠</b><span>1 小时、直到 Agent 跑完，或者一直</span></div>
+        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="18" width="28" height="28" rx="5"/><path d="M26 10v8M38 10v8M26 46v8M38 46v8M10 26h8M10 38h8M46 26h8M46 38h8"/></svg><b>系统状态</b><span>CPU、内存和最占资源的进程</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">细节</div>
+      <h2>这些小地方，我们很在意</h2>
+      <div class="details">
+        <div class="detail"><div class="v" id="face-demo" aria-hidden="true"></div><div><b>没事时是一张小脸</b><span>眼睛跟着鼠标转，一分钟不动就睡着。</span></div></div>
+        <div class="detail"><div class="v" id="tuck-demo" aria-hidden="true"></div><div><b>没任务就缩回刘海</b><span>和系统刘海一样大，鼠标移上去才探出来。</span></div></div>
+        <div class="detail"><div class="v" aria-hidden="true" style="align-items:center;font-weight:600">全屏</div><div><b>全屏时不打扰</b><span>只在需要你批准时才出现。</span></div></div>
+        <div class="detail"><div class="v" aria-hidden="true" style="align-items:center"><img src="icon.png" alt="" style="width:52px;height:52px;border-radius:12px"></div><div><b>没有刘海也能用</b><span>住进菜单栏，跟随系统深浅色。</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">支持</div>
+      <h2>15 种编码 Agent，一个刘海全管</h2>
+      <p class="lead">通过各家 CLI 官方的 hooks 获取状态，不读终端输出；在设置里一键安装，卸载原样还原。</p>
+      <div class="agents" id="agents"></div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <div class="get">
+        <div>
+          <div class="eyebrow">下载</div>
+          <h2>免费下载 Bangs</h2>
+          <p class="lead">macOS 14 及以上，Apple Silicon。所有数据都存在本机，唯一会联网的是你主动打开的「检查更新」。</p>
+          <div class="cta" style="justify-content:flex-start">
+            <a class="btn primary" href="https://github.com/Wale-Shi/Bangs-releases/releases/latest">前往下载</a>
+          </div>
+        </div>
+        <ol class="steps">
+          <li>下载最新的 <code>Bangs-版本号-arm64.zip</code>，解压后把 Bangs.app 拖进「应用程序」。</li>
+          <li>第一次打开如果提示无法验证开发者，到「系统设置 → 隐私与安全性」底部点「仍要打开」。</li>
+          <li>在 Bangs 的设置里，为你用的 CLI 点「安装」。</li>
+          <li>以后的版本在「设置 › 更新」里一键更新，权限不用重新授予。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>Bangs · 刘海</span><span>各 CLI 的 logo 是其所有者的商标，这里只用来标明会话属于哪个工具。</span></div>
+  <div class="wrap"><p>下载与更新：<a href="https://github.com/Wale-Shi/Bangs-releases">GitHub Bangs-releases</a></p></div>
+</footer>
+
+<script src="logos.js"></script>
+<script src="notch.js"></script>
+<script>
+(function () {
+  const B = Bangs, NOTCH = 185;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const { clamp, lerp, ease, phase } = B;
+  const pop = (k) => { k = clamp(k); return 1 - Math.exp(-7 * k) * Math.cos(8 * k); };
+  const fit = (max, room) => Math.max(0.6, Math.min(max, room));
+
+  // The pointer, for the face's eyes.
+  let pointer = null;
+  window.addEventListener('pointermove', (e) => { pointer = [e.clientX, e.clientY]; }, { passive: true });
+
+  // The hero: a loop through what the notch does, sixteen seconds round.
+  const hero = document.getElementById('hero-notch'), heroState = document.getElementById('hero-state');
+  function heroFrame(time) {
+    const u = fit(2, (window.innerWidth - 40) / 488);
+    const t = time % 16;
+    const opening = (a, b, c, d) => t < a || t >= d ? 0 : t < b ? pop(phase(t, a, b) * 1.4) : t < c ? 1 : 1 - ease(phase(t, c, d));
+    let o = { u, t, side: 26 }, label = '';
+    let status = { activity: 'working' };
+    if (t < 3) label = '<b>Claude Code</b> 在跑，还有 1 个会话';
+    if (t >= 3 && t < 6.2) { status = { activity: 'asking' }; label = '<b>Claude Code</b> 想执行命令，等你批准'; }
+    if (t >= 6.2 && t < 9) { status = { activity: 'working', meeting: lerp(0.5, 0.2, phase(t, 6.4, 9)) }; label = '在跑，<b>还有几分钟开会</b>'; }
+    if (t >= 9 && t < 12) { status = { activity: 'done' }; label = '<b>Claude Code</b> 跑完了'; }
+    o.left = B.logo(u, 'claude', 1); o.right = B.status(u, t, status);
+    const ap = opening(3.4, 4.0, 5.8, 6.2), fin = opening(9.3, 9.9, 11.6, 12);
+    if (ap > 0) {
+      Object.assign(o, { width: lerp(NOTCH + 52, 460, ap), openHeight: 98 * ap, contentOpacity: clamp((ap - 0.6) / 0.4) * (t < 5.8 ? 1 : 0),
+        content: B.approvalCard(u, { agent: 'Claude Code', project: 'my-app', command: 'rm -rf dist && npm run build', pressed: t > 5.1 && t < 5.45 }) });
+    }
+    if (fin > 0) {
+      Object.assign(o, { width: lerp(NOTCH + 52, 420, fin), openHeight: 86 * fin, contentOpacity: clamp((fin - 0.6) / 0.4) * (t < 11.6 ? 1 : 0),
+        content: B.finishedCard(u, { agent: 'Claude Code', project: 'my-app', message: '测试全部通过，已经提交。' }) });
+    }
+    if (t >= 12) {
+      // Nothing running: Bangs' face looks at your pointer (or round the room).
+      const rect = hero.getBoundingClientRect();
+      const fx = rect.left + (6 + 13) * u, fy = rect.top + 16 * u;
+      const target = pointer || [fx + Math.cos(t * 1.7) * 400, fy + 120 + Math.sin(t * 1.3) * 80];
+      const dx = target[0] - fx, dy = target[1] - fy, d = Math.max(1, Math.hypot(dx, dy)), reach = Math.min(1, d / 400);
+      o.left = B.face(u, [dx / d * reach * 5, dy / d * reach * 3]); o.right = '';
+      label = '没事时，<b>它看着你</b>';
+    }
+    hero.innerHTML = B.island(o);
+    heroState.innerHTML = label;
+  }
+
+  // The state switcher.
+  const states = {
+    working: { left: 'claude', badge: 0, s: { activity: 'working' } },
+    asking: { left: 'codex', badge: 1, s: { activity: 'asking' } },
+    done: { left: 'claude', badge: 0, s: { activity: 'done' } },
+    meeting: { left: 'gemini', badge: 0, s: { activity: 'working', meeting: 0.24 } },
+    load: { left: 'claude', badge: 2, s: { activity: 'working', usage: 0.8 } },
+  };
+  let current = 'working';
+  for (const key of Object.keys(states)) {
+    document.getElementById('tab-' + key).addEventListener('click', () => {
+      current = key;
+      for (const k of Object.keys(states)) document.getElementById('tab-' + k).setAttribute('aria-pressed', String(k === key));
+      if (reduce) switchFrame(1.2);
+    });
+  }
+  const switchBox = document.getElementById('switch-notch');
+  function switchFrame(time) {
+    const box = switchBox.parentElement.getBoundingClientRect();
+    const u = fit(2.4, box.width / 300), st = states[current];
+    switchBox.innerHTML = B.island({ u, t: time, side: 26, left: B.logo(u, st.left, st.badge), right: B.status(u, time, st.s) });
+  }
+
+  const faceBox = document.getElementById('face-demo'), tuckBox = document.getElementById('tuck-demo');
+  function smallFrames(time) {
+    const rect = faceBox.getBoundingClientRect(), fx = rect.left + 40, fy = rect.top + 12;
+    const target = pointer || [fx + Math.cos(time) * 300, fy + 100];
+    const dx = target[0] - fx, dy = target[1] - fy, d = Math.max(1, Math.hypot(dx, dy)), reach = Math.min(1, d / 400);
+    faceBox.innerHTML = B.island({ u: 1, t: time, notch: 70, side: 26, left: B.face(1, [dx / d * reach * 5, dy / d * reach * 3]), right: '' });
+  }
+  tuckBox.innerHTML = B.island({ u: 1, t: 0, notch: 110, side: 0 });
+
+  document.getElementById('agents').innerHTML = [['claude', 'Claude Code'], ['codex', 'Codex'], ['gemini', 'Gemini CLI'], ['qwen', 'Qwen Code'], ['opencode', 'OpenCode'],
+    ['copilot', 'Copilot CLI'], ['cursor', 'Cursor'], ['droid', 'Droid'], ['kiro', 'Kiro'], ['codebuddy', 'CodeBuddy'], ['qoder', 'Qoder'], ['qoder', 'Qoder CN'],
+    ['pi', 'pi'], ['omp', 'omp'], ['hermes', 'Hermes']].map(([k, n]) => `<div class="agent"><i><img src="${BANGS_LOGOS[k]}" alt=""></i>${n}</div>`).join('');
+
+  const start = performance.now();
+  function loop(now) {
+    const time = reduce ? 1.2 : (now - start) / 1000;
+    heroFrame(time); switchFrame(time); smallFrames(time);
+    if (!reduce) requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  window.addEventListener('resize', () => { if (reduce) loop(start + 1200); });
+})();
+</script>
+</body>
+</html>
