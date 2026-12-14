@@ -142,5 +142,123 @@
       `<div style="display:flex;align-items:center;gap:${6 * u}px">${trailing}</div></div>`;
   }
 
-  window.Bangs = { C, FONT, clamp, lerp, ease, spring, phase, island, status, logo, face, bars, approvalCard, finishedCard, reminderCard, sessionRow, pill };
+
+  // ── Added with Bangs 0.18: the Bot, the diff in an approval, the tab bar, 开发者工具. ──
+
+  const MONO = "'SF Mono', ui-monospace, Menlo, monospace";
+  const tag = (u, text, color) => `<span style="display:inline-block;padding:${1.5 * u}px ${6 * u}px;border-radius:${8 * u}px;background:${color}22;color:${color};font:600 ${10 * u}px/1.3 ${FONT}">${text}</span>`;
+
+  // The Bot's orb: a turning ring of colour while it works, orange while it waits, a green dot once done.
+  function orb(u, t, state = 'running', size = 13) {
+    const d = size * u;
+    if (state === 'asking') return `<div style="width:${d}px;height:${d}px;border-radius:50%;background:${C.warn};opacity:${0.75 + 0.25 * Math.cos(t * 2 * Math.PI / 0.9)}"></div>`;
+    if (state === 'done') return `<div style="width:${d}px;height:${d}px;display:flex;align-items:center;justify-content:center"><div style="width:${d * 0.62}px;height:${d * 0.62}px;border-radius:50%;background:${C.ok}"></div></div>`;
+    const w = 3.3 * u * size / 13;
+    return `<div style="width:${d}px;height:${d}px;border-radius:50%;background:conic-gradient(from ${(t * 300) % 360}deg,#8C8CF8,#57B8FF,#C9A6FF,#8C8CF8);` +
+      `-webkit-mask:radial-gradient(circle,transparent ${d / 2 - w - 0.5}px,#000 ${d / 2 - w}px);mask:radial-gradient(circle,transparent ${d / 2 - w - 0.5}px,#000 ${d / 2 - w}px)"></div>`;
+  }
+
+  // The closed island while the Bot works: both sides 92 pt, the orb and its name left, what it is doing right.
+  function botPill(u, t, o) {
+    const left = `<div style="display:flex;align-items:center;gap:${6 * u}px;width:${92 * u}px;padding-left:${12 * u}px;box-sizing:border-box">${orb(u, t, o.state)}` +
+      `<span style="font:500 ${11 * u}px ${FONT};color:${C.ink}">${o.name || 'Bangs'}</span></div>`;
+    const right = `<div style="display:flex;align-items:center;justify-content:flex-end;gap:${5 * u}px;width:${92 * u}px;padding-right:${12 * u}px;box-sizing:border-box;white-space:nowrap">` +
+      `<span style="font:400 ${11 * u}px ${FONT};color:${o.state === 'asking' ? C.warn : C.muted}">${o.doing}</span>` +
+      (o.seconds != null ? `<span style="font:400 ${11 * u}px ${FONT};color:${C.dim};font-variant-numeric:tabular-nums">${o.seconds}s</span>` : '') + `</div>`;
+    return { left, right };
+  }
+
+  // A small line icon for the tab bar (64 × 64 strokes).
+  const ICONS = {
+    sessions: '<rect x="8" y="14" width="48" height="36" rx="6"/><path d="M18 28l6 5-6 5M30 40h12"/>',
+    bot: '<path d="M32 8l5 15 15 5-15 5-5 15-5-15-15-5 15-5z"/>',
+    files: '<path d="M16 8h22l12 12v36H16z"/><circle cx="31" cy="36" r="7"/><path d="M36 41l7 7"/>',
+    clip: '<rect x="14" y="10" width="36" height="46" rx="6"/><path d="M24 10V6h16v4M23 26h18M23 34h18"/>',
+    shelf: '<path d="M10 24l22-12 22 12-22 12z"/><path d="M10 34l22 12 22-12"/>',
+    shot: '<path d="M10 22V12h10M44 12h10v10M54 42v10H44M20 52H10V42"/>',
+    focus: '<circle cx="32" cy="34" r="20"/><path d="M32 22v12l8 6M26 8h12"/>',
+    cal: '<rect x="10" y="14" width="44" height="40" rx="7"/><path d="M10 26h44M22 8v10M42 8v10"/>',
+    cpu: '<rect x="18" y="18" width="28" height="28" rx="5"/><path d="M26 10v8M38 10v8M26 46v8M38 46v8M10 26h8M10 38h8M46 26h8M46 38h8"/>',
+    tools: '<path d="M40 10a12 12 0 0 0-12 16L10 44l10 10 18-18a12 12 0 0 0 16-12l-8 4-6-6z"/>',
+  };
+  function icon(u, name, color = C.muted, size = 13) {
+    return `<svg width="${size * u}" height="${size * u}" viewBox="0 0 64 64" style="fill:none;stroke:${color};stroke-width:5;stroke-linecap:round;stroke-linejoin:round">${ICONS[name] || ''}</svg>`;
+  }
+  // The row of tabs at the top of the open island; the chosen one is a pill with its title, a plugin's tab has a green dot.
+  function tabBar(u, active, title, plugins = []) {
+    const names = ['sessions', 'bot', 'files', 'clip', 'shelf', 'shot', 'focus', 'cal', 'cpu', ...plugins];
+    const items = names.map((n) => {
+      const dot = plugins.includes(n) ? `<span style="position:absolute;right:${1 * u}px;bottom:${1 * u}px;width:${4 * u}px;height:${4 * u}px;border-radius:50%;background:${C.ok}"></span>` : '';
+      if (n === active) return `<span style="position:relative;display:inline-flex;align-items:center;gap:${4 * u}px;padding:${3.5 * u}px ${8 * u}px;border-radius:${12 * u}px;background:rgba(255,255,255,0.14);font:600 ${11 * u}px ${FONT};color:${C.ink}">${icon(u, n, C.ink, 12)}${title}${dot}</span>`;
+      return `<span style="position:relative;display:inline-flex;padding:${3.5 * u}px ${4 * u}px">${icon(u, n, C.muted, 12)}${dot}</span>`;
+    }).join('');
+    return `<div style="display:flex;align-items:center;gap:${3 * u}px">${items}</div>`;
+  }
+
+  // An approval that edits a file: what changes, with line numbers, marked by risk; the keyboard shortcut on the button.
+  function diffApprovalCard(u, o) {
+    const row = (n, sign, text) => {
+      const bg = sign === '-' ? 'rgba(255,83,83,0.16)' : sign === '+' ? 'rgba(48,196,108,0.16)' : 'transparent';
+      const fg = sign === '-' ? '#FF8A8A' : sign === '+' ? '#7BE0A2' : C.muted;
+      return `<div style="display:flex;background:${bg};font:400 ${10.5 * u}px/1.55 ${MONO}"><span style="width:${26 * u}px;text-align:right;color:${C.dim};padding-right:${8 * u}px">${n}</span><span style="width:${10 * u}px;color:${fg}">${sign === ' ' ? '' : sign}</span><span style="color:${sign === ' ' ? C.muted : C.ink};white-space:pre">${text}</span></div>`;
+    };
+    return `<div style="color:${C.ink}">` +
+      `<div style="display:flex;align-items:center;gap:${8 * u}px;font:600 ${13.5 * u}px/1.3 ${FONT}">${o.agent} 想修改文件${o.risk ? tag(u, o.risk, C.warn) : ''}<span style="font-weight:400;font-size:${11.5 * u}px;color:${C.muted}">${o.project}</span></div>` +
+      `<div style="margin-top:${7 * u}px;display:flex;justify-content:space-between;font:400 ${11 * u}px ${MONO};color:${C.muted}"><span>${o.file}</span><span><span style="color:${C.ok}">+${o.add}</span> <span style="color:${C.danger}">−${o.del}</span></span></div>` +
+      `<div style="margin-top:${6 * u}px;border-radius:${8 * u}px;background:rgba(255,255,255,0.05);padding:${4 * u}px 0;overflow:hidden">${o.lines.map((l) => row(...l)).join('')}</div>` +
+      `<div style="margin-top:${12 * u}px;display:flex;justify-content:flex-end;gap:${6 * u}px">${pill(u, '拒绝', 'plain')}${pill(u, '在终端处理', 'plain')}${pill(u, '允许 <span style="opacity:.55;font-weight:500">⌥⌘↩</span>', 'warn', o.pressed)}</div></div>`;
+  }
+
+  // The finished card with what the turn changed.
+  function finishedChanges(u, o) {
+    return `<div style="color:${C.ink}">` +
+      `<div style="display:flex;align-items:baseline;gap:${8 * u}px;font:600 ${13.5 * u}px/1.3 ${FONT}">${o.agent} 完成了<span style="font-weight:400;font-size:${11.5 * u}px;color:${C.muted}">${o.project}</span>` +
+      `<span style="margin-left:auto;font:500 ${11 * u}px ${MONO}"><span style="color:${C.ok}">+${o.add}</span> <span style="color:${C.danger}">−${o.del}</span> <span style="color:${C.muted}">· ${o.files} 个文件</span></span></div>` +
+      `<div style="margin-top:${6 * u}px;font:400 ${12 * u}px/1.5 ${FONT};color:${C.muted}">${o.message}</div>` +
+      `<div style="margin-top:${12 * u}px;display:flex;justify-content:flex-end;gap:${6 * u}px">${pill(u, '知道了', 'plain')}${pill(u, '打开会话', 'primary')}</div></div>`;
+  }
+
+  // A session card under a Bot reply.
+  function chip(u, logoName, title, note, noteColor) {
+    return `<span style="display:inline-flex;align-items:center;gap:${5 * u}px;padding:${4 * u}px ${8 * u}px;border-radius:${8 * u}px;background:rgba(255,255,255,0.07);font:600 ${11 * u}px ${FONT};color:${C.ink}">` +
+      `${logo(u, logoName, 0, 11)}${title}<span style="font-weight:400;color:${noteColor || C.muted}">${note}</span></span>`;
+  }
+
+  // The Bot's tab: your question, the folded tools, the reply revealed up to `shown` characters (the newest blurred).
+  function botConversation(u, t, o) {
+    const reply = o.reply || '', n = Math.floor(o.shown ?? reply.length), settled = n >= [...reply].length;
+    let text = '';
+    [...reply].slice(0, n).forEach((ch, i) => {
+      const age = n - i;
+      text += age > 10 || settled ? (ch === '\n' ? '<br>' : ch) : `<span style="opacity:${0.15 + 0.85 * age / 11};filter:blur(${(1 - age / 11) * 3}px)">${ch === '\n' ? '<br>' : ch}</span>`;
+    });
+    const tools = o.tools ? `<div style="margin-top:${10 * u}px;font:400 ${11 * u}px ${FONT};color:${C.muted};display:flex;align-items:center;gap:${5 * u}px">` +
+      (o.tools.done ? `<span style="color:${C.ok}">✓</span>` : orb(u, t, 'running', 9)) + `${o.tools.text}</div>` : '';
+    return `<div style="color:${C.ink}">` +
+      `<div style="display:flex;align-items:center;gap:${6 * u}px;font:600 ${13 * u}px ${FONT}"><span style="width:${16 * u}px;height:${16 * u}px;border-radius:50%;background:#3A2E5C;display:inline-flex;align-items:center;justify-content:center">${icon(u, 'bot', '#C9A6FF', 10)}</span>${o.name || 'Bangs'}</div>` +
+      `<div style="margin-top:${8 * u}px;display:flex;justify-content:flex-end"><span style="padding:${5 * u}px ${10 * u}px;border-radius:${12 * u}px;background:rgba(255,255,255,0.12);font:500 ${12 * u}px ${FONT}">${o.question}</span></div>` +
+      tools +
+      `<div style="margin-top:${8 * u}px;font:400 ${12.5 * u}px/1.6 ${FONT};min-height:${40 * u}px">${text}</div>` +
+      (o.chips && n >= reply.length ? `<div style="margin-top:${8 * u}px;display:flex;gap:${6 * u}px;flex-wrap:wrap;opacity:${o.chipsOpacity ?? 1}">${o.chips.map((c) => chip(u, ...c)).join('')}</div>` : '') +
+      `</div>`;
+  }
+
+  // 开发者工具: the switcher, the pasted text and the formatted result.
+  function devtoolsPanel(u, o) {
+    const tools = ['JSON', 'JWT', '时间戳', 'Base64', 'URL', '颜色'];
+    const picker = `<div style="display:inline-flex;gap:${2 * u}px;padding:${2 * u}px;border-radius:${14 * u}px;background:rgba(255,255,255,0.05)">` +
+      tools.map((x) => x === o.tool ? `<span style="padding:${3.5 * u}px ${9 * u}px;border-radius:${12 * u}px;background:rgba(255,255,255,0.14);font:600 ${11 * u}px ${FONT};color:${C.ink}">${x}</span>`
+        : `<span style="padding:${3.5 * u}px ${9 * u}px;font:400 ${11 * u}px ${FONT};color:${C.muted}">${x}</span>`).join('') + `</div>`;
+    const input = `<div style="margin-top:${8 * u}px;padding:${7 * u}px ${10 * u}px;border-radius:${8 * u}px;background:rgba(255,255,255,0.07);font:500 ${11 * u}px ${MONO};color:${C.ink};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${o.input || `<span style="color:${C.dim}">粘贴 JSON</span>`}</div>`;
+    const result = o.output ? `<div style="margin-top:${8 * u}px;padding:${10 * u}px;border-radius:${10 * u}px;background:rgba(255,255,255,0.06);opacity:${o.outputOpacity ?? 1}">` +
+      `<div style="display:flex;align-items:baseline;gap:${6 * u}px;font:600 ${12.5 * u}px ${FONT}">${o.title}<span style="font-weight:400;font-size:${11 * u}px;color:${C.muted}">${o.subtitle}</span></div>` +
+      `<div style="margin-top:${6 * u}px;display:flex;gap:${4 * u}px">${o.tags.map((x) => `<span style="padding:${1.5 * u}px ${6 * u}px;border-radius:${8 * u}px;background:rgba(255,255,255,0.12);font:400 ${10 * u}px ${FONT};color:${C.ink}">${x}</span>`).join('')}</div>` +
+      `<pre style="margin:${6 * u}px 0 0;font:400 ${10.5 * u}px/1.5 ${MONO};color:${C.ink};opacity:.85">${o.output}</pre>` +
+      `<div style="margin-top:${8 * u}px;display:flex;justify-content:flex-end;gap:${6 * u}px">${pill(u, '复制压缩', 'plain')}${pill(u, '复制格式化', 'primary', o.pressed)}</div></div>` : '';
+    const heading = o.heading === false ? '' : `<div style="font:600 ${13 * u}px ${FONT};margin-bottom:${7 * u}px">开发者工具</div>`;
+    return `<div style="color:${C.ink}">${heading}${picker}${input}${result}</div>`;
+  }
+
+  window.Bangs = { C, FONT, clamp, lerp, ease, spring, phase, island, status, logo, face, bars, approvalCard, finishedCard, reminderCard, sessionRow, pill,
+    orb, botPill, icon, tabBar, diffApprovalCard, finishedChanges, chip, botConversation, devtoolsPanel, tag };
 })();

@@ -9,18 +9,18 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="Bangs">
 <meta property="og:title" content="Bangs 刘海">
-<meta property="og:description" content="Bangs 把 MacBook 的刘海变成 AI 编程的状态灯：Claude Code、Codex 跑完了、卡住了、在等你批准，扫一眼刘海就知道。">
+<meta property="og:description" content="Bangs 把 MacBook 的刘海变成 AI 编程的状态灯：Claude Code、Codex 跑完了、卡住了、在等你批准，扫一眼刘海就知道。刘海里还有一个用你自己的 Agent 思考的 Bot，和文件秒搜、划词翻译、开发者工具等一整套工具箱。">
 <meta property="og:url" content="https://bangs.bearich.top/">
 <meta property="og:image" content="https://bangs.bearich.top/og.png">
 <meta property="og:image:alt" content="Bangs 刘海：MacBook 刘海里的 AI 监工">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bangs 刘海">
-<meta name="twitter:description" content="Bangs 把 MacBook 的刘海变成 AI 编程的状态灯：Claude Code、Codex 跑完了、卡住了、在等你批准，扫一眼刘海就知道。">
+<meta name="twitter:description" content="Bangs 把 MacBook 的刘海变成 AI 编程的状态灯：Claude Code、Codex 跑完了、卡住了、在等你批准，扫一眼刘海就知道。刘海里还有一个用你自己的 Agent 思考的 Bot，和文件秒搜、划词翻译、开发者工具等一整套工具箱。">
 <meta name="twitter:image" content="https://bangs.bearich.top/og.png">
 <meta name="twitter:image:alt" content="Bangs 刘海：MacBook 刘海里的 AI 监工">
 <title>Bangs 刘海</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Bangs 把 MacBook 的刘海变成 AI 编程的状态灯：Claude Code、Codex 跑完了、卡住了、在等你批准，扫一眼刘海就知道。">
+<meta name="description" content="Bangs 把 MacBook 的刘海变成 AI 编程的状态灯：Claude Code、Codex 跑完了、卡住了、在等你批准，扫一眼刘海就知道。刘海里还有一个用你自己的 Agent 思考的 Bot，和文件秒搜、划词翻译、开发者工具等一整套工具箱。">
 <style>
 /* Layout: the top of the page is the top of a MacBook screen; the live notch hangs from it, everything else reads down from there. */
 :root {
@@ -100,6 +100,12 @@ section + section { border-top: 1px solid var(--line); }
 .ticks li { padding-left: 26px; position: relative; color: var(--body); }
 .ticks li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 10px; height: 10px; border-radius: 50%; background: var(--warn); }
 
+/* The Bot. */
+.botgrid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 36px; align-items: center; }
+.botbox { height: 330px; }
+.ticks.blue li::before { background: var(--meet); }
+code { font-family: var(--mono); font-size: 0.9em; }
+
 /* Toolbox. */
 .tools { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .tool { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 24px; }
@@ -129,7 +135,7 @@ footer { padding-block: 40px; color: var(--soft); font-size: 14px; border-top: 1
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
 @media (max-width: 760px) {
-  .switch, .demo, .get, .details { grid-template-columns: minmax(0, 1fr); }
+  .switch, .demo, .get, .details, .botgrid { grid-template-columns: minmax(0, 1fr); }
   .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hang { height: 190px; }
 }
@@ -143,10 +149,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   <div class="wrap">
     <div class="state" id="hero-state" aria-live="off"></div>
     <h1>MacBook 刘海里的<br><span>AI 监工</span></h1>
-    <p class="lead">同时开着 Claude Code、Codex、Gemini 写代码？Bangs 把刘海变成它们的状态灯：谁在跑、谁跑完了、谁在等你批准，扫一眼就知道。</p>
+    <p class="lead">同时开着 Claude Code、Codex、Gemini 写代码？Bangs 把刘海变成它们的状态灯：谁在跑、谁跑完了、谁在等你批准，扫一眼就知道。有事直接问刘海里的 Bot，顺手的工具也都在这里。</p>
     <div class="cta">
       <a class="btn primary" href="https://github.com/Wale-Shi/Bangs-releases/releases/latest">免费下载</a>
-      <a class="btn" href="#demo">看 16 秒演示</a>
+      <a class="btn" href="#demo">看 24 秒演示</a>
     </div>
     <p class="meta">macOS 14 及以上 · Apple Silicon · 数据只在本机</p>
   </div>
@@ -190,13 +196,33 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           <div class="eyebrow">Agent 要权限时</div>
           <h2>不用切回终端，在刘海里点「允许」</h2>
           <ul class="ticks">
-            <li>看清它要执行的命令，再决定。</li>
-            <li>好几个请求同时来，自动排队。</li>
-            <li>在终端里处理了，刘海里的提醒也会自己收起。</li>
-            <li>跑完了刘海会叫你，还能看到它最后一句回复。</li>
+            <li>改文件先看差异：红删绿增，带行号和增删行数。</li>
+            <li>危险操作标红、要注意的标橙，并写明会发生什么。</li>
+            <li><kbd>⌥⌘↩</kbd> 允许、<kbd>⌥⌘⌫</kbd> 拒绝，在任何 App 里都能按。</li>
+            <li>好几个请求同时来，自动排队；在终端里处理了，提醒自己收起。</li>
+            <li>跑完了刘海会叫你：最后一句回复，和这一轮改了哪些文件（<code>+142 −37</code>）。</li>
           </ul>
         </div>
         <video src="bangs-demo.mp4" poster="demo-poster.jpg" controls muted playsinline loop preload="metadata" aria-label="Bangs 演示视频"></video>
+      </div>
+    </div>
+  </section>
+
+  <section id="bot">
+    <div class="wrap">
+      <div class="botgrid">
+        <div class="stagebox botbox" aria-hidden="true"><div id="bot-notch"></div></div>
+        <div>
+          <div class="eyebrow">刘海里的 Bot</div>
+          <h2>有事，直接问刘海</h2>
+          <p class="lead"><kbd>⌥⌘K</kbd> 打开 Bot。问它「谁在等我批准？」「Codex 上一轮改了什么？」「今天还有什么会？」，它先去看，再用一两句话回答。</p>
+          <ul class="ticks blue">
+            <li>用你自己的 Claude Code、Codex 等 Agent 思考（ACP），用它们自己的登录和额度。</li>
+            <li>收起刘海时变成一枚胶囊：左边转动的光环，右边它正在做的事。</li>
+            <li>回答里提到的会话和文件变成卡片，点一下就跳过去。</li>
+            <li>「20 分钟后提醒我」，到点刘海弹出来叫你。</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -205,13 +231,17 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     <div class="wrap">
       <div class="eyebrow">展开时</div>
       <h2>点开刘海，是个工具箱</h2>
+      <p class="lead">写代码时顺手要用的都在这里；不用的可以在设置里关掉。还能装 JavaScript 插件，给刘海加标签页、给剪贴板加按钮、给 Bot 加工具，每项权限都要你批准；也可以让 Bot 替你写一个。</p>
       <div class="tools">
+        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 8h22l12 12v36H16z"/><circle cx="31" cy="36" r="7"/><path d="M36 41l7 7"/></svg><b>文件秒搜</b><span><kbd>⇧⌘F</kbd> 打开，输入文件名几毫秒出结果，像 Everything</span></div>
         <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="10" width="36" height="46" rx="6"/><path d="M24 10V6h16v4M23 26h18M23 34h18M23 42h11"/></svg><b>剪贴板历史</b><span><kbd>⇧⌘V</kbd> 打开，打字搜索，回车粘贴到前台 App</span></div>
+        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 20L12 32l12 12M40 20l12 12-12 12M35 14l-6 36"/></svg><b>开发者工具</b><span>JSON、JWT、时间戳、Base64、URL、颜色，粘贴就出结果</span></div>
+        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 14h26M21 8v6M14 14c2 10 8 16 16 20M28 14c-2 10-8 16-16 20"/><path d="M34 54l10-24 10 24M38 46h12"/></svg><b>划词翻译</b><span><kbd>⌥⌘T</kbd> 任何 App 里选中就翻，本机翻译、大模型或你的 Agent</span></div>
         <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 22V12h10M44 12h10v10M54 42v10H44M20 52H10V42"/><circle cx="32" cy="32" r="8"/></svg><b>截图</b><span>选区、窗口、滚动截图拼长图</span></div>
+        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 22V12h10M44 12h10v10M54 42v10H44M20 52H10V42"/><path d="M22 26h20M22 34h20M22 42h12"/></svg><b>截图识字</b><span><kbd>⌥⇧⌘T</kbd> 框一下，文字直接复制，本机识别</span></div>
         <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 24l22-12 22 12-22 12z"/><path d="M10 34l22 12 22-12M10 44l22 12 22-12"/></svg><b>文件中转站</b><span>拖到刘海附近接住，再拖到任何地方</span></div>
-        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="14" width="44" height="40" rx="7"/><path d="M10 26h44M22 8v10M42 8v10"/><circle cx="40" cy="40" r="5"/></svg><b>日程提醒</b><span>开会前倒计时，识别会议链接一键入会</span></div>
-        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 24h30v12a15 15 0 0 1-30 0z"/><path d="M44 28h4a6 6 0 0 1 0 12h-5M22 8v8M30 8v8M38 8v8"/></svg><b>防休眠</b><span>1 小时、直到 Agent 跑完，或者一直</span></div>
-        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="18" width="28" height="28" rx="5"/><path d="M26 10v8M38 10v8M26 46v8M38 46v8M10 26h8M10 38h8M46 26h8M46 38h8"/></svg><b>系统状态</b><span>CPU、内存和最占资源的进程</span></div>
+        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="14" width="44" height="40" rx="7"/><path d="M10 26h44M22 8v10M42 8v10"/><circle cx="40" cy="40" r="5"/></svg><b>日程与专注</b><span>开会前倒计时一键入会；番茄钟专注时 Agent 不打扰</span></div>
+        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 24h30v12a15 15 0 0 1-30 0z"/><path d="M44 28h4a6 6 0 0 1 0 12h-5M22 8v8M30 8v8M38 8v8"/></svg><b>防休眠与系统状态</b><span>Agent 没跑完 Mac 不睡；CPU、内存和最占资源的进程</span></div>
       </div>
     </div>
   </section>
@@ -244,7 +274,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <div>
           <div class="eyebrow">下载</div>
           <h2>免费下载 Bangs</h2>
-          <p class="lead">macOS 14 及以上，Apple Silicon。所有数据都存在本机，唯一会联网的是你主动打开的「检查更新」。</p>
+          <p class="lead">macOS 14 及以上，Apple Silicon。所有数据都存在本机：Bangs 自己只在你主动「检查更新」，或选了「大模型 API」翻译时联网；插件只能访问你批准的域名。</p>
           <div class="cta" style="justify-content:flex-start">
             <a class="btn primary" href="https://github.com/Wale-Shi/Bangs-releases/releases/latest">前往下载</a>
           </div>
@@ -253,7 +283,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           <li>下载最新的 <code>Bangs-版本号-arm64.zip</code>，解压后把 Bangs.app 拖进「应用程序」。</li>
           <li>第一次打开如果提示无法验证开发者，到「系统设置 → 隐私与安全性」底部点「仍要打开」。</li>
           <li>在 Bangs 的设置里，为你用的 CLI 点「安装」。</li>
-          <li>以后的版本在「设置 › 更新」里一键更新，权限不用重新授予。</li>
+          <li>以后的版本在「设置 › 关于与更新」里一键更新，权限不用重新授予。</li>
         </ol>
       </div>
     </div>
@@ -337,6 +367,27 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     switchBox.innerHTML = B.island({ u, t: time, side: 26, left: B.logo(u, st.left, st.badge), right: B.status(u, time, st.s) });
   }
 
+  // The Bot: a 12-second loop, the pill while it looks, then the reply coming in.
+  const botBox = document.getElementById('bot-notch');
+  const REPLY = '现在有 3 个会话：web-app 在等你批准 npm install；Codex 跑完了，改了 5 个文件（+341 −23）。';
+  function botFrame(time) {
+    const box = botBox.parentElement.getBoundingClientRect();
+    const t = reduce ? 9 : time % 12;
+    const u = fit(1.5, box.width / 480);
+    const opening = (a, b, c, d) => t < a || t >= d ? 0 : t < b ? pop(phase(t, a, b) * 1.4) : t < c ? 1 : 1 - ease(phase(t, c, d));
+    const bo = opening(3.2, 3.8, 11.2, 11.8);
+    const doing = t < 1.2 ? '在想…' : t < 2.2 ? '读取会话…' : '查看改动…';
+    const p = B.botPill(u, t, { doing, seconds: Math.floor(t) });
+    let o = { u, t, side: 92, left: p.left, right: p.right };
+    if (bo > 0) {
+      const shown = clamp(phase(t, 4.0, 6.0)) * [...REPLY].length;
+      o = { u, t, width: lerp(NOTCH + 184, 440, bo), openHeight: 212 * bo, contentOpacity: clamp((bo - 0.6) / 0.4) * (t < 11.2 ? 1 : 0),
+        content: B.tabBar(u, 'bot', 'Bot') + `<div style="height:${12 * u}px"></div>` + B.botConversation(u, t, { question: 'Agent 们现在都在干嘛？',
+          tools: { done: true, text: '用了 2 个工具 · 2s' }, reply: REPLY, shown, chips: [['claude', 'web-app', '等你批准', B.C.warn], ['codex', 'Bangs', '完成']], chipsOpacity: clamp(phase(t, 6.0, 6.4)) }) };
+    }
+    botBox.innerHTML = B.island(o);
+  }
+
   const faceBox = document.getElementById('face-demo'), tuckBox = document.getElementById('tuck-demo');
   function smallFrames(time) {
     const rect = faceBox.getBoundingClientRect(), fx = rect.left + 40, fy = rect.top + 12;
@@ -353,7 +404,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   const start = performance.now();
   function loop(now) {
     const time = reduce ? 1.2 : (now - start) / 1000;
-    heroFrame(time); switchFrame(time); smallFrames(time);
+    heroFrame(time); switchFrame(time); botFrame(time); smallFrames(time);
     if (!reduce) requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
