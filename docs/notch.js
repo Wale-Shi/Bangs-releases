@@ -109,18 +109,22 @@
 
   // Waiting for your approval, as the island shows it.
   function approvalCard(u, o) {
+    const en = !!o.en;
+    const heading = en ? `${o.agent} wants to run a command` : `${o.agent} 想执行命令`;
+    const more = o.more ? (en ? `+${o.more} more` : `还有 ${o.more} 个`) : '';
     return `<div style="color:${C.ink}">` +
-      `<div style="display:flex;align-items:baseline;gap:${8 * u}px;font:600 ${13.5 * u}px/1.3 ${FONT}">${o.agent} 想执行命令<span style="font-weight:400;font-size:${11.5 * u}px;color:${C.muted}">${o.project}</span>` +
-      (o.more ? `<span style="margin-left:auto;font-weight:400;font-size:${11 * u}px;color:${C.warn}">还有 ${o.more} 个</span>` : '') + `</div>` +
+      `<div style="display:flex;align-items:baseline;gap:${8 * u}px;font:600 ${13.5 * u}px/1.3 ${FONT}">${heading}<span style="font-weight:400;font-size:${11.5 * u}px;color:${C.muted}">${o.project}</span>` +
+      (more ? `<span style="margin-left:auto;font-weight:400;font-size:${11 * u}px;color:${C.warn}">${more}</span>` : '') + `</div>` +
       `<div style="margin-top:${8 * u}px;font:400 ${12 * u}px/1.4 'SF Mono', ui-monospace, Menlo, monospace"><span style="color:${C.warn}">$</span> ${o.command}</div>` +
-      `<div style="margin-top:${14 * u}px;display:flex;justify-content:flex-end;gap:${6 * u}px">${pill(u, '拒绝', 'plain')}${pill(u, '在终端处理', 'plain')}${pill(u, '允许', 'warn', o.pressed)}</div></div>`;
+      `<div style="margin-top:${14 * u}px;display:flex;justify-content:flex-end;gap:${6 * u}px">${pill(u, en ? 'Deny' : '拒绝', 'plain')}${pill(u, en ? 'In Terminal' : '在终端处理', 'plain')}${pill(u, en ? 'Allow' : '允许', 'warn', o.pressed)}</div></div>`;
   }
 
   function finishedCard(u, o) {
+    const en = !!o.en;
     return `<div style="color:${C.ink}">` +
-      `<div style="display:flex;align-items:baseline;gap:${8 * u}px;font:600 ${13.5 * u}px/1.3 ${FONT}">${o.agent} 完成了<span style="font-weight:400;font-size:${11.5 * u}px;color:${C.muted}">${o.project}</span></div>` +
+      `<div style="display:flex;align-items:baseline;gap:${8 * u}px;font:600 ${13.5 * u}px/1.3 ${FONT}">${en ? `${o.agent} finished` : `${o.agent} 完成了`}<span style="font-weight:400;font-size:${11.5 * u}px;color:${C.muted}">${o.project}</span></div>` +
       `<div style="margin-top:${6 * u}px;font:400 ${12 * u}px/1.5 ${FONT};color:${C.muted}">${o.message}</div>` +
-      `<div style="margin-top:${12 * u}px;display:flex;justify-content:flex-end">${pill(u, '跳到终端', 'primary')}</div></div>`;
+      `<div style="margin-top:${12 * u}px;display:flex;justify-content:flex-end">${pill(u, en ? 'Open Terminal' : '跳到终端', 'primary')}</div></div>`;
   }
 
   function reminderCard(u, o) {
@@ -197,25 +201,27 @@
 
   // An approval that edits a file: what changes, with line numbers, marked by risk; the keyboard shortcut on the button.
   function diffApprovalCard(u, o) {
+    const en = !!o.en;
     const row = (n, sign, text) => {
       const bg = sign === '-' ? 'rgba(255,83,83,0.16)' : sign === '+' ? 'rgba(48,196,108,0.16)' : 'transparent';
       const fg = sign === '-' ? '#FF8A8A' : sign === '+' ? '#7BE0A2' : C.muted;
       return `<div style="display:flex;background:${bg};font:400 ${10.5 * u}px/1.55 ${MONO}"><span style="width:${26 * u}px;text-align:right;color:${C.dim};padding-right:${8 * u}px">${n}</span><span style="width:${10 * u}px;color:${fg}">${sign === ' ' ? '' : sign}</span><span style="color:${sign === ' ' ? C.muted : C.ink};white-space:pre">${text}</span></div>`;
     };
     return `<div style="color:${C.ink}">` +
-      `<div style="display:flex;align-items:center;gap:${8 * u}px;font:600 ${13.5 * u}px/1.3 ${FONT}">${o.agent} 想修改文件${o.risk ? tag(u, o.risk, C.warn) : ''}<span style="font-weight:400;font-size:${11.5 * u}px;color:${C.muted}">${o.project}</span></div>` +
+      `<div style="display:flex;align-items:center;gap:${8 * u}px;font:600 ${13.5 * u}px/1.3 ${FONT}">${en ? `${o.agent} wants to edit a file` : `${o.agent} 想修改文件`}${o.risk ? tag(u, o.risk, C.warn) : ''}<span style="font-weight:400;font-size:${11.5 * u}px;color:${C.muted}">${o.project}</span></div>` +
       `<div style="margin-top:${7 * u}px;display:flex;justify-content:space-between;font:400 ${11 * u}px ${MONO};color:${C.muted}"><span>${o.file}</span><span><span style="color:${C.ok}">+${o.add}</span> <span style="color:${C.danger}">−${o.del}</span></span></div>` +
       `<div style="margin-top:${6 * u}px;border-radius:${8 * u}px;background:rgba(255,255,255,0.05);padding:${4 * u}px 0;overflow:hidden">${o.lines.map((l) => row(...l)).join('')}</div>` +
-      `<div style="margin-top:${12 * u}px;display:flex;justify-content:flex-end;gap:${6 * u}px">${pill(u, '拒绝', 'plain')}${pill(u, '在终端处理', 'plain')}${pill(u, '允许 <span style="opacity:.55;font-weight:500">⌥⌘↩</span>', 'warn', o.pressed)}</div></div>`;
+      `<div style="margin-top:${12 * u}px;display:flex;justify-content:flex-end;gap:${6 * u}px">${pill(u, en ? 'Deny' : '拒绝', 'plain')}${pill(u, en ? 'In Terminal' : '在终端处理', 'plain')}${pill(u, (en ? 'Allow' : '允许') + ' <span style="opacity:.55;font-weight:500">⌥⌘↩</span>', 'warn', o.pressed)}</div></div>`;
   }
 
   // The finished card with what the turn changed.
   function finishedChanges(u, o) {
+    const en = !!o.en;
     return `<div style="color:${C.ink}">` +
-      `<div style="display:flex;align-items:baseline;gap:${8 * u}px;font:600 ${13.5 * u}px/1.3 ${FONT}">${o.agent} 完成了<span style="font-weight:400;font-size:${11.5 * u}px;color:${C.muted}">${o.project}</span>` +
-      `<span style="margin-left:auto;font:500 ${11 * u}px ${MONO}"><span style="color:${C.ok}">+${o.add}</span> <span style="color:${C.danger}">−${o.del}</span> <span style="color:${C.muted}">· ${o.files} 个文件</span></span></div>` +
+      `<div style="display:flex;align-items:baseline;gap:${8 * u}px;font:600 ${13.5 * u}px/1.3 ${FONT}">${en ? `${o.agent} finished` : `${o.agent} 完成了`}<span style="font-weight:400;font-size:${11.5 * u}px;color:${C.muted}">${o.project}</span>` +
+      `<span style="margin-left:auto;font:500 ${11 * u}px ${MONO}"><span style="color:${C.ok}">+${o.add}</span> <span style="color:${C.danger}">−${o.del}</span> <span style="color:${C.muted}">· ${en ? `${o.files} files` : `${o.files} 个文件`}</span></span></div>` +
       `<div style="margin-top:${6 * u}px;font:400 ${12 * u}px/1.5 ${FONT};color:${C.muted}">${o.message}</div>` +
-      `<div style="margin-top:${12 * u}px;display:flex;justify-content:flex-end;gap:${6 * u}px">${pill(u, '知道了', 'plain')}${pill(u, '打开会话', 'primary')}</div></div>`;
+      `<div style="margin-top:${12 * u}px;display:flex;justify-content:flex-end;gap:${6 * u}px">${pill(u, en ? 'OK' : '知道了', 'plain')}${pill(u, en ? 'Open Session' : '打开会话', 'primary')}</div></div>`;
   }
 
   // A session card under a Bot reply.
@@ -245,20 +251,38 @@
 
   // 开发者工具: the switcher, the pasted text and the formatted result.
   function devtoolsPanel(u, o) {
-    const tools = ['JSON', 'JWT', '时间戳', 'Base64', 'URL', '颜色'];
+    const en = !!o.en;
+    const tools = en ? ['JSON', 'JWT', 'Time', 'Base64', 'URL', 'Color'] : ['JSON', 'JWT', '时间戳', 'Base64', 'URL', '颜色'];
     const picker = `<div style="display:inline-flex;gap:${2 * u}px;padding:${2 * u}px;border-radius:${14 * u}px;background:rgba(255,255,255,0.05)">` +
       tools.map((x) => x === o.tool ? `<span style="padding:${3.5 * u}px ${9 * u}px;border-radius:${12 * u}px;background:rgba(255,255,255,0.14);font:600 ${11 * u}px ${FONT};color:${C.ink}">${x}</span>`
         : `<span style="padding:${3.5 * u}px ${9 * u}px;font:400 ${11 * u}px ${FONT};color:${C.muted}">${x}</span>`).join('') + `</div>`;
-    const input = `<div style="margin-top:${8 * u}px;padding:${7 * u}px ${10 * u}px;border-radius:${8 * u}px;background:rgba(255,255,255,0.07);font:500 ${11 * u}px ${MONO};color:${C.ink};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${o.input || `<span style="color:${C.dim}">粘贴 JSON</span>`}</div>`;
+    const input = `<div style="margin-top:${8 * u}px;padding:${7 * u}px ${10 * u}px;border-radius:${8 * u}px;background:rgba(255,255,255,0.07);font:500 ${11 * u}px ${MONO};color:${C.ink};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${o.input || `<span style="color:${C.dim}">${en ? 'Paste JSON' : '粘贴 JSON'}</span>`}</div>`;
     const result = o.output ? `<div style="margin-top:${8 * u}px;padding:${10 * u}px;border-radius:${10 * u}px;background:rgba(255,255,255,0.06);opacity:${o.outputOpacity ?? 1}">` +
       `<div style="display:flex;align-items:baseline;gap:${6 * u}px;font:600 ${12.5 * u}px ${FONT}">${o.title}<span style="font-weight:400;font-size:${11 * u}px;color:${C.muted}">${o.subtitle}</span></div>` +
       `<div style="margin-top:${6 * u}px;display:flex;gap:${4 * u}px">${o.tags.map((x) => `<span style="padding:${1.5 * u}px ${6 * u}px;border-radius:${8 * u}px;background:rgba(255,255,255,0.12);font:400 ${10 * u}px ${FONT};color:${C.ink}">${x}</span>`).join('')}</div>` +
       `<pre style="margin:${6 * u}px 0 0;font:400 ${10.5 * u}px/1.5 ${MONO};color:${C.ink};opacity:.85">${o.output}</pre>` +
-      `<div style="margin-top:${8 * u}px;display:flex;justify-content:flex-end;gap:${6 * u}px">${pill(u, '复制压缩', 'plain')}${pill(u, '复制格式化', 'primary', o.pressed)}</div></div>` : '';
-    const heading = o.heading === false ? '' : `<div style="font:600 ${13 * u}px ${FONT};margin-bottom:${7 * u}px">开发者工具</div>`;
+      `<div style="margin-top:${8 * u}px;display:flex;justify-content:flex-end;gap:${6 * u}px">${pill(u, en ? 'Copy Minified' : '复制压缩', 'plain')}${pill(u, en ? 'Copy Formatted' : '复制格式化', 'primary', o.pressed)}</div></div>` : '';
+    const heading = o.heading === false ? '' : `<div style="font:600 ${13 * u}px ${FONT};margin-bottom:${7 * u}px">${en ? 'Developer Tools' : '开发者工具'}</div>`;
     return `<div style="color:${C.ink}">${heading}${picker}${input}${result}</div>`;
   }
 
+  // An agent's question (AskUserQuestion), answered in the notch: the options, the one picked, or a reply of your own.
+  function questionCard(u, o) {
+    const en = !!o.en;
+    const option = (label, i) => {
+      const on = o.picked === i;
+      return `<div style="display:flex;align-items:center;gap:${8 * u}px;padding:${6 * u}px ${10 * u}px;border-radius:${9 * u}px;background:${on ? 'rgba(84,148,255,0.22)' : 'rgba(255,255,255,0.06)'};` +
+        `border:${1 * u}px solid ${on ? C.meet : 'transparent'};font:500 ${12 * u}px ${FONT};color:${C.ink}">` +
+        `<span style="width:${16 * u}px;height:${16 * u}px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font:600 ${10 * u}px ${FONT};background:${on ? C.meet : 'rgba(255,255,255,0.12)'};color:${on ? '#fff' : C.muted}">${i + 1}</span>${label}</div>`;
+    };
+    return `<div style="color:${C.ink}">` +
+      `<div style="display:flex;align-items:baseline;gap:${8 * u}px;font:600 ${13.5 * u}px/1.3 ${FONT}">${en ? `${o.agent} has a question` : `${o.agent} 想问你`}<span style="font-weight:400;font-size:${11.5 * u}px;color:${C.muted}">${o.project}</span></div>` +
+      `<div style="margin-top:${6 * u}px;font:400 ${12.5 * u}px/1.5 ${FONT};color:${C.ink}">${o.question}</div>` +
+      `<div style="margin-top:${8 * u}px;display:flex;flex-direction:column;gap:${5 * u}px">${o.options.map(option).join('')}</div>` +
+      `<div style="margin-top:${6 * u}px;padding:${6 * u}px ${10 * u}px;border-radius:${9 * u}px;background:rgba(255,255,255,0.04);font:400 ${11.5 * u}px ${FONT};color:${C.dim}">${en ? 'Or type your own answer…' : '或者直接输入你的回答…'}</div>` +
+      `<div style="margin-top:${10 * u}px;display:flex;justify-content:flex-end;gap:${6 * u}px">${pill(u, en ? 'In Terminal' : '在终端回答', 'plain')}${pill(u, en ? 'Send' : '发送', 'primary', o.pressed)}</div></div>`;
+  }
+
   window.Bangs = { C, FONT, clamp, lerp, ease, spring, phase, island, status, logo, face, bars, approvalCard, finishedCard, reminderCard, sessionRow, pill,
-    orb, botPill, icon, tabBar, diffApprovalCard, finishedChanges, chip, botConversation, devtoolsPanel, tag };
+    orb, botPill, icon, tabBar, diffApprovalCard, finishedChanges, chip, botConversation, devtoolsPanel, tag, questionCard };
 })();

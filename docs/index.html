@@ -7,20 +7,21 @@
 <link rel="canonical" href="https://bangs.bearich.top/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="Bangs">
 <meta property="og:title" content="Bangs 刘海">
-<meta property="og:description" content="Bangs 把 MacBook 的刘海变成 AI 编程的状态灯：Claude Code、Codex 跑完了、卡住了、在等你批准，扫一眼刘海就知道。刘海里还有一个用你自己的 Agent 思考的 Bot，和文件秒搜、划词翻译、开发者工具等一整套工具箱。">
+<meta property="og:description" content="Bangs 把 MacBook 的刘海变成所有编码 Agent 的控制中心：本机与远程 SSH 上的 Claude Code、Codex、Gemini 实时状态、精准跳回终端与分屏、刘海审批与问答、本机 Bot（支持浏览器与操作 App）以及全套原生开发工具箱。">
 <meta property="og:url" content="https://bangs.bearich.top/">
 <meta property="og:image" content="https://bangs.bearich.top/og.png">
 <meta property="og:image:alt" content="Bangs 刘海：MacBook 刘海里的 AI 监工">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bangs 刘海">
-<meta name="twitter:description" content="Bangs 把 MacBook 的刘海变成 AI 编程的状态灯：Claude Code、Codex 跑完了、卡住了、在等你批准，扫一眼刘海就知道。刘海里还有一个用你自己的 Agent 思考的 Bot，和文件秒搜、划词翻译、开发者工具等一整套工具箱。">
+<meta name="twitter:description" content="Bangs 把 MacBook 的刘海变成所有编码 Agent 的控制中心：本机与远程 SSH 上的 Claude Code、Codex、Gemini 实时状态、精准跳回终端与分屏、刘海审批与问答、本机 Bot（支持浏览器与操作 App）以及全套原生开发工具箱。">
 <meta name="twitter:image" content="https://bangs.bearich.top/og.png">
 <meta name="twitter:image:alt" content="Bangs 刘海：MacBook 刘海里的 AI 监工">
-<title>Bangs 刘海</title>
+<title>Bangs 刘海 — Coding Agent Control Center in Your MacBook Notch</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Bangs 把 MacBook 的刘海变成 AI 编程的状态灯：Claude Code、Codex 跑完了、卡住了、在等你批准，扫一眼刘海就知道。刘海里还有一个用你自己的 Agent 思考的 Bot，和文件秒搜、划词翻译、开发者工具等一整套工具箱。">
+<meta name="description" content="Bangs 把 MacBook 的刘海变成所有编码 Agent 的控制中心：本机与远程 SSH 上的 Claude Code、Codex、Gemini 实时状态、精准跳回终端与分屏、刘海审批与问答、本机 Bot（支持浏览器与操作 App）以及全套原生开发工具箱。">
 <style>
 /* Layout: the top of the page is the top of a MacBook screen; the live notch hangs from it, everything else reads down from there. */
 :root {
@@ -58,9 +59,14 @@ a { color: inherit; }
 h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
 h2 { font-size: clamp(30px, 5vw, 46px); line-height: 1.2; font-weight: 600; }
 .eyebrow { font-size: 14px; letter-spacing: 0.14em; color: var(--soft); text-transform: uppercase; }
-.lead { color: var(--body); font-size: clamp(17px, 2.2vw, 20px); max-width: 38em; }
+.lead { color: var(--body); font-size: clamp(17px, 2.2vw, 20px); max-width: 40em; }
 section { padding-block: clamp(64px, 10vw, 120px); }
 section + section { border-top: 1px solid var(--line); }
+
+/* Bilingual toggle */
+.lang-toggle { position: fixed; top: 16px; right: 20px; z-index: 40; display: inline-flex; padding: 3px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(12px); }
+.lang-toggle button { font: 600 12px/1 var(--text); color: var(--soft); background: transparent; border: 0; padding: 6px 11px; border-radius: 999px; cursor: pointer; }
+.lang-toggle button[aria-pressed="true"] { background: var(--button); color: var(--button-fg); }
 
 /* Hero: the notch hangs from the very top of the page. */
 .hero { position: relative; padding-block: 0 clamp(56px, 9vw, 110px); text-align: center; overflow: hidden; }
@@ -68,7 +74,7 @@ section + section { border-top: 1px solid var(--line); }
 .hang .live { position: relative; }
 .state { margin-top: 18px; height: 26px; font-size: 15px; color: var(--soft); }
 .state b { font-weight: 600; }
-.hero h1 { margin-top: 22px; font-size: clamp(40px, 8vw, 78px); line-height: 1.12; font-weight: 600; }
+.hero h1 { margin-top: 22px; font-size: clamp(38px, 7.6vw, 76px); line-height: 1.12; font-weight: 600; }
 .hero h1 span { color: var(--warn); }
 .hero .lead { margin: 22px auto 0; }
 .cta { margin-top: 34px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
@@ -77,7 +83,7 @@ section + section { border-top: 1px solid var(--line); }
 .btn:focus-visible { outline: 2px solid var(--meet); outline-offset: 3px; }
 .meta { margin-top: 18px; font-size: 14px; color: var(--soft); }
 
-/* Pain points. */
+/* Pain points & highlights. */
 .pains { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
 .pain { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 26px; }
 .pain b { display: block; font-size: 20px; }
@@ -104,7 +110,14 @@ section + section { border-top: 1px solid var(--line); }
 .botgrid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 36px; align-items: center; }
 .botbox { height: 330px; }
 .ticks.blue li::before { background: var(--meet); }
+.ticks.green li::before { background: var(--ok); }
 code { font-family: var(--mono); font-size: 0.9em; }
+
+/* Remote SSH card */
+.sshbox { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 26px; font-family: var(--mono); font-size: 13.5px; line-height: 1.65; color: var(--body); overflow-x: auto; }
+.sshbox .c { color: var(--soft); }
+.sshbox .k { color: var(--meet); }
+.sshbox .v { color: var(--fg); }
 
 /* Toolbox. */
 .tools { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -140,50 +153,57 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   .hang { height: 190px; }
 }
 @media (max-width: 420px) { .tools { grid-template-columns: minmax(0, 1fr); } }
+/* On a phone the live notch reaches the right edge's neighbourhood; the toggle sits just below it. */
+@media (max-width: 560px) { .lang-toggle { top: 52px; right: 16px; } }
 </style>
 </head>
 <body>
+
+<div class="lang-toggle" role="group" aria-label="Language">
+  <button type="button" id="lang-zh" aria-pressed="true">中文</button>
+  <button type="button" id="lang-en" aria-pressed="false">EN</button>
+</div>
 
 <header class="hero">
   <div class="hang" aria-hidden="true"><div class="live" id="hero-notch"></div></div>
   <div class="wrap">
     <div class="state" id="hero-state" aria-live="off"></div>
-    <h1>MacBook 刘海里的<br><span>AI 监工</span></h1>
-    <p class="lead">同时开着 Claude Code、Codex、Gemini 写代码？Bangs 把刘海变成它们的状态灯：谁在跑、谁跑完了、谁在等你批准，扫一眼就知道。有事直接问刘海里的 Bot，顺手的工具也都在这里。</p>
+    <h1 data-i18n-html="hero_h1">MacBook 刘海里的<br><span>AI 编码控制中心</span></h1>
+    <p class="lead" data-i18n="hero_lead">同时开着本机和远程 SSH 上的 Claude Code、Codex、Gemini？Bangs 把刘海变成它们的状态灯与审批台：实时进度、精准跳回分屏、直接问答，还有用你自己的 Agent 思考的 Bot 和全套 5 MB 原生工具箱。</p>
     <div class="cta">
-      <a class="btn primary" href="https://github.com/Wale-Shi/Bangs-releases/releases/latest">免费下载</a>
-      <a class="btn" href="#demo">看 24 秒演示</a>
+      <a class="btn primary" href="https://github.com/Wale-Shi/Bangs-releases/releases/latest" data-i18n="cta_download">免费下载</a>
+      <a class="btn" href="#demo" data-i18n="cta_demo">看 28 秒演示</a>
     </div>
-    <p class="meta">macOS 14 及以上 · Apple Silicon · 数据只在本机</p>
+    <p class="meta" data-i18n="hero_meta">macOS 14+ · Apple Silicon · 5 MB 原生 Swift · 中英双语 · 数据 100% 留在本地</p>
   </div>
 </header>
 
 <main>
   <section>
     <div class="wrap">
-      <div class="eyebrow">为什么做它</div>
-      <h2>同时开 3 个 AI 写代码之后</h2>
+      <div class="eyebrow" data-i18n="why_eyebrow">为什么做它</div>
+      <h2 data-i18n="why_h2">同时开 3 个 AI 写代码之后</h2>
       <div class="pains">
-        <div class="pain"><b>来回切终端</b><span>就为了看一眼谁跑完了。</span></div>
-        <div class="pain"><b>它在等你，你不知道</b><span>回来才发现它卡在「要不要允许」，等了你 20 分钟。</span></div>
-        <div class="pain"><b>快开会了还在盯进度</b><span>注意力全被终端占着。</span></div>
+        <div class="pain"><b data-i18n="pain1_t">来回切终端和 tmux 分屏</b><span data-i18n="pain1_d">就为了看一眼谁跑完了、谁还卡在计划的第几步。</span></div>
+        <div class="pain"><b data-i18n="pain2_t">它在等你，你不知道</b><span data-i18n="pain2_d">切回去才发现它停在权限确认或提问上，白等了 20 分钟。</span></div>
+        <div class="pain"><b data-i18n="pain3_t">装了 5 个后台常驻小工具</b><span data-i18n="pain3_d">截图、钉图、剪贴板、文件秒搜、翻译各占一份内存，还和 Agent 互不相通。</span></div>
       </div>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="eyebrow">收起时</div>
-      <h2>左边是谁，右边干得怎样</h2>
-      <p class="lead">刘海两侧尽量短，只放该告诉你的东西。点右边看看每种状态。</p>
+      <div class="eyebrow" data-i18n="glance_eyebrow">收起时</div>
+      <h2 data-i18n="glance_h2">左边是谁，右边干得怎样</h2>
+      <p class="lead" data-i18n="glance_lead">刘海两侧尽量克制，只在需要你时亮色。点右边切换实时状态。</p>
       <div class="switch">
         <div class="stagebox" aria-hidden="true"><div id="switch-notch"></div></div>
-        <div class="tabs" role="group" aria-label="刘海的状态">
-          <button class="tab" type="button" id="tab-working" aria-pressed="true"><b>在跑</b><span>三根竖线依次伸缩</span></button>
-          <button class="tab" type="button" id="tab-asking" aria-pressed="false"><b>等你批准</b><span>竖线变橙</span></button>
-          <button class="tab" type="button" id="tab-done" aria-pressed="false"><b>跑完了</b><span>绿勾，点一下跳回终端</span></button>
-          <button class="tab" type="button" id="tab-meeting" aria-pressed="false"><b>快开会了</b><span>倒计时圈，最后 30% 变橙</span></button>
-          <button class="tab" type="button" id="tab-load" aria-pressed="false"><b>在跑，CPU 吃紧</b><span>四个点，每 25% 亮一个</span></button>
+        <div class="tabs" role="group" aria-label="Notch states">
+          <button class="tab" type="button" id="tab-working" aria-pressed="true"><b data-i18n="st_work_t">在跑</b><span data-i18n="st_work_d">三根竖线依次伸缩</span></button>
+          <button class="tab" type="button" id="tab-asking" aria-pressed="false"><b data-i18n="st_ask_t">等你批准</b><span data-i18n="st_ask_d">竖线变橙，可选轻柔提示音</span></button>
+          <button class="tab" type="button" id="tab-done" aria-pressed="false"><b data-i18n="st_done_t">跑完了</b><span data-i18n="st_done_d">绿勾，一键精准跳回原终端标签页或分屏</span></button>
+          <button class="tab" type="button" id="tab-meeting" aria-pressed="false"><b data-i18n="st_meet_t">快开会了</b><span data-i18n="st_meet_d">倒计时圈，最后 30% 变橙</span></button>
+          <button class="tab" type="button" id="tab-load" aria-pressed="false"><b data-i18n="st_load_t">在跑，CPU 吃紧</b><span data-i18n="st_load_d">四个点，每 25% 亮一个</span></button>
         </div>
       </div>
     </div>
@@ -193,17 +213,44 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     <div class="wrap">
       <div class="demo">
         <div>
-          <div class="eyebrow">Agent 要权限时</div>
-          <h2>不用切回终端，在刘海里点「允许」</h2>
+          <div class="eyebrow" data-i18n="app_eyebrow">深度 Agent 交互</div>
+          <h2 data-i18n="app_h2">审批、问答、计划进度，都在刘海里完成</h2>
           <ul class="ticks">
-            <li>改文件先看差异：红删绿增，带行号和增删行数。</li>
-            <li>危险操作标红、要注意的标橙，并写明会发生什么。</li>
-            <li><kbd>⌥⌘↩</kbd> 允许、<kbd>⌥⌘⌫</kbd> 拒绝，在任何 App 里都能按。</li>
-            <li>好几个请求同时来，自动排队；在终端里处理了，提醒自己收起。</li>
-            <li>跑完了刘海会叫你：最后一句回复，和这一轮改了哪些文件（<code>+142 −37</code>）。</li>
+            <li data-i18n="app_1">改文件先看带行号的红绿 diff；危险命令（强推、越界删除、curl | sh、改密钥）按 shell 词法标红提醒。</li>
+            <li data-i18n="app_2">Agent 提问（AskUserQuestion）支持点选或直接在刘海里输入自定义回答，不用切终端。</li>
+            <li data-i18n="app_3">实时展示 TodoWrite / update_plan 计划清单进度（如 3/5），展开即看当前步骤。</li>
+            <li data-i18n-html="app_4"><kbd>⌥⌘↩</kbd> 允许、<kbd>⌥⌘⌫</kbd> 拒绝；点击会话精准跳回 iTerm2、Terminal、tmux 分屏或 VS Code / Cursor 对应窗口。</li>
+            <li data-i18n-html="app_5">回合结束自动汇报 git 改动（<code>+142 −37</code>），并支持跨 7 种 CLI 全文检索历史会话与一键恢复。</li>
           </ul>
         </div>
-        <video src="bangs-demo.mp4" poster="demo-poster.jpg" controls muted playsinline loop preload="metadata" aria-label="Bangs 演示视频"></video>
+        <video id="demo-video" src="bangs-demo.mp4" poster="demo-poster.jpg" controls muted playsinline loop preload="metadata" aria-label="Bangs demo video"></video>
+      </div>
+    </div>
+  </section>
+
+  <section id="remote">
+    <div class="wrap">
+      <div class="botgrid">
+        <div>
+          <div class="eyebrow" data-i18n="ssh_eyebrow">远程开发</div>
+          <h2 data-i18n="ssh_h2">跑在 SSH 开发机和容器里的 Agent，也归刘海管</h2>
+          <p class="lead" data-i18n="ssh_lead">无需开放公网端口、无需额外服务端。通过 SSH 原生 Unix Socket 转发，远端 Linux 服务器上的 Claude Code、Codex、Gemini 直接连回你 Mac 的刘海。</p>
+          <ul class="ticks green">
+            <li data-i18n="ssh_1">远端只需 Python 3，设置里一键复制安装命令，自动注入 hooks 并保留 .bak 备份。</li>
+            <li data-i18n="ssh_2">会话与审批卡片带远程主机名徽标，权限审批直接回传远端 CLI。</li>
+            <li data-i18n="ssh_3">点击远端会话自动定位本机对应的 ssh 终端窗口，或复制 ssh resume 命令。</li>
+          </ul>
+        </div>
+        <div class="sshbox" aria-label="SSH RemoteForward config">
+          <div class="c"># ~/.ssh/config</div>
+          <div><span class="k">Host</span> <span class="v">gpu-devbox</span></div>
+          <div>&nbsp;&nbsp;<span class="k">RemoteForward</span> <span class="v">~/.bangs/bangs.sock ~/.bangs/bangs.sock</span></div>
+          <div>&nbsp;&nbsp;<span class="k">StreamLocalBindUnlink</span> <span class="v">yes</span></div>
+          <br>
+          <div class="c"># On remote host (zero dependencies, Python 3 only)</div>
+          <div><span class="v">$ ~/.bangs/bangs-remote-hook claude PermissionRequest</span></div>
+          <div class="c">→ Appears in your MacBook notch with badge [gpu-devbox]</div>
+        </div>
       </div>
     </div>
   </section>
@@ -213,14 +260,14 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <div class="botgrid">
         <div class="stagebox botbox" aria-hidden="true"><div id="bot-notch"></div></div>
         <div>
-          <div class="eyebrow">刘海里的 Bot</div>
-          <h2>有事，直接问刘海</h2>
-          <p class="lead"><kbd>⌥⌘K</kbd> 打开 Bot。问它「谁在等我批准？」「Codex 上一轮改了什么？」「今天还有什么会？」，它先去看，再用一两句话回答。</p>
+          <div class="eyebrow" data-i18n="bot_eyebrow">刘海里的 Bot</div>
+          <h2 data-i18n="bot_h2">有事，直接问刘海</h2>
+          <p class="lead" data-i18n-html="bot_lead"><kbd>⌥⌘K</kbd> 打开 Bot。它复用你本机已登录的编码 Agent（BYOA，不收二次 AI 订阅费），看得见你的所有会话、改动、日程和文件索引。</p>
           <ul class="ticks blue">
-            <li>用你自己的 Claude Code、Codex 等 Agent 思考（ACP），用它们自己的登录和额度。</li>
-            <li>收起刘海时变成一枚胶囊：左边转动的光环，右边它正在做的事。</li>
-            <li>回答里提到的会话和文件变成卡片，点一下就跳过去。</li>
-            <li>「20 分钟后提醒我」，到点刘海弹出来叫你。</li>
+            <li data-i18n="bot_1">内置环境检测与适配器一键安装，打开即用；收起时变成左右对称的灵动胶囊。</li>
+            <li data-i18n="bot_2">可选「用浏览器」（Playwright 可见窗口，持久化登录态）与「操作 App」（后台无障碍操作，敏感密码框自动屏蔽）。</li>
+            <li data-i18n="bot_3">记住你的偏好与事实（本地 SOUL / USER / MEMORY.md），支持自然语言定时提醒。</li>
+            <li data-i18n="bot_4">让 Bot 一句话替你写 JavaScript 沙箱插件，经权限卡片批准后立刻生效。</li>
           </ul>
         </div>
       </div>
@@ -229,41 +276,41 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 
   <section>
     <div class="wrap">
-      <div class="eyebrow">展开时</div>
-      <h2>点开刘海，是个工具箱</h2>
-      <p class="lead">写代码时顺手要用的都在这里；不用的可以在设置里关掉。还能装 JavaScript 插件，给刘海加标签页、给剪贴板加按钮、给 Bot 加工具，每项权限都要你批准；也可以让 Bot 替你写一个。</p>
+      <div class="eyebrow" data-i18n="tb_eyebrow">展开时</div>
+      <h2 data-i18n="tb_h2">一个 5 MB 原生 App，顶 5 个效率工具</h2>
+      <p class="lead" data-i18n="tb_lead">按需开启，不用的随时关掉；截图、OCR、文件、剪贴板全部支持一键「发给 Agent」。还能安装独立的 JavaScriptCore 沙箱插件。</p>
       <div class="tools">
-        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 8h22l12 12v36H16z"/><circle cx="31" cy="36" r="7"/><path d="M36 41l7 7"/></svg><b>文件秒搜</b><span><kbd>⇧⌘F</kbd> 打开，输入文件名几毫秒出结果，像 Everything</span></div>
-        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="10" width="36" height="46" rx="6"/><path d="M24 10V6h16v4M23 26h18M23 34h18M23 42h11"/></svg><b>剪贴板历史</b><span><kbd>⇧⌘V</kbd> 打开，打字搜索，回车粘贴到前台 App</span></div>
-        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 20L12 32l12 12M40 20l12 12-12 12M35 14l-6 36"/></svg><b>开发者工具</b><span>JSON、JWT、时间戳、Base64、URL、颜色，粘贴就出结果</span></div>
-        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 14h26M21 8v6M14 14c2 10 8 16 16 20M28 14c-2 10-8 16-16 20"/><path d="M34 54l10-24 10 24M38 46h12"/></svg><b>划词翻译</b><span><kbd>⌥⌘T</kbd> 任何 App 里选中就翻，本机翻译、大模型或你的 Agent</span></div>
-        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 22V12h10M44 12h10v10M54 42v10H44M20 52H10V42"/><circle cx="32" cy="32" r="8"/></svg><b>截图</b><span>选区、窗口、滚动截图拼长图</span></div>
-        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 22V12h10M44 12h10v10M54 42v10H44M20 52H10V42"/><path d="M22 26h20M22 34h20M22 42h12"/></svg><b>截图识字</b><span><kbd>⌥⇧⌘T</kbd> 框一下，文字直接复制，本机识别</span></div>
-        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 24l22-12 22 12-22 12z"/><path d="M10 34l22 12 22-12M10 44l22 12 22-12"/></svg><b>文件中转站</b><span>拖到刘海附近接住，再拖到任何地方</span></div>
-        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="14" width="44" height="40" rx="7"/><path d="M10 26h44M22 8v10M42 8v10"/><circle cx="40" cy="40" r="5"/></svg><b>日程与专注</b><span>开会前倒计时一键入会；番茄钟专注时 Agent 不打扰</span></div>
-        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 24h30v12a15 15 0 0 1-30 0z"/><path d="M44 28h4a6 6 0 0 1 0 12h-5M22 8v8M30 8v8M38 8v8"/></svg><b>防休眠与系统状态</b><span>Agent 没跑完 Mac 不睡；CPU、内存和最占资源的进程</span></div>
+        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 8h22l12 12v36H16z"/><circle cx="31" cy="36" r="7"/><path d="M36 41l7 7"/></svg><b data-i18n="t1_t">文件秒搜</b><span data-i18n-html="t1_d"><kbd>⇧⌘F</kbd> 打开，Everything 式毫秒出结果，FSEvents 实时更新</span></div>
+        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="10" width="36" height="46" rx="6"/><path d="M24 10V6h16v4M23 26h18M23 34h18M23 42h11"/></svg><b data-i18n="t2_t">剪贴板历史</b><span data-i18n-html="t2_d"><kbd>⇧⌘V</kbd> 搜索粘贴，内置 JSON/时间戳/Base64/命名转换，自动排除密码</span></div>
+        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 22V12h10M44 12h10v10M54 42v10H44M20 52H10V42"/><circle cx="32" cy="32" r="8"/></svg><b data-i18n="t3_t">截图与钉图</b><span data-i18n="t3_d">选区、窗口、双向滚动长截图、标注，还能把图片钉在所有窗口上方</span></div>
+        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 22V12h10M44 12h10v10M54 42v10H44M20 52H10V42"/><path d="M22 26h20M22 34h20M22 42h12"/></svg><b data-i18n="t4_t">截图识字与表格</b><span data-i18n-html="t4_d"><kbd>⌥⇧⌘T</kbd> 本机 Apple Vision OCR，自动识别表格并保留单元格结构</span></div>
+        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 14h26M21 8v6M14 14c2 10 8 16 16 20M28 14c-2 10-8 16-16 20"/><path d="M34 54l10-24 10 24M38 46h12"/></svg><b data-i18n="t5_t">三引擎划词翻译</b><span data-i18n-html="t5_d"><kbd>⌥⌘T</kbd> 任意 App 选中即翻，支持 macOS 本机、大模型 API 或你的 Agent</span></div>
+        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 20L12 32l12 12M40 20l12 12-12 12M35 14l-6 36"/></svg><b data-i18n="t6_t">开发者工具与插件</b><span data-i18n="t6_d">内置 JSON/JWT/颜色/编码工具箱，支持沙箱 JS 插件与权限审批</span></div>
+        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 24l22-12 22 12-22 12z"/><path d="M10 34l22 12 22-12M10 44l22 12 22-12"/></svg><b data-i18n="t7_t">文件中转站</b><span data-i18n="t7_d">文件拖到刘海暂存，随时拖去别处或一键发给 Agent</span></div>
+        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="14" width="44" height="40" rx="7"/><path d="M10 26h44M22 8v10M42 8v10"/><circle cx="40" cy="40" r="5"/></svg><b data-i18n="t8_t">日程与专注</b><span data-i18n="t8_d">Zoom/Meet/飞书/腾讯会议一键入会；番茄钟专注时 Agent 免打扰</span></div>
+        <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 24h30v12a15 15 0 0 1-30 0z"/><path d="M44 28h4a6 6 0 0 1 0 12h-5M22 8v8M30 8v8M38 8v8"/></svg><b data-i18n="t9_t">防休眠、电池与监控</b><span data-i18n="t9_d">Agent 跑完前不休眠、MacBook 充电上限、合盖不休眠与 CPU/内存监控</span></div>
       </div>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="eyebrow">细节</div>
-      <h2>这些小地方，我们很在意</h2>
+      <div class="eyebrow" data-i18n="det_eyebrow">细节</div>
+      <h2 data-i18n="det_h2">这些小地方，我们很在意</h2>
       <div class="details">
-        <div class="detail"><div class="v" id="face-demo" aria-hidden="true"></div><div><b>没事时是一张小脸</b><span>眼睛跟着鼠标转，一分钟不动就睡着。</span></div></div>
-        <div class="detail"><div class="v" id="tuck-demo" aria-hidden="true"></div><div><b>没任务就缩回刘海</b><span>和系统刘海一样大，鼠标移上去才探出来。</span></div></div>
-        <div class="detail"><div class="v" aria-hidden="true" style="align-items:center;font-weight:600">全屏</div><div><b>全屏时不打扰</b><span>只在需要你批准时才出现。</span></div></div>
-        <div class="detail"><div class="v" aria-hidden="true" style="align-items:center"><img src="icon.png" alt="" style="width:52px;height:52px;border-radius:12px"></div><div><b>没有刘海也能用</b><span>住进菜单栏，跟随系统深浅色。</span></div></div>
+        <div class="detail"><div class="v" id="face-demo" aria-hidden="true"></div><div><b data-i18n="d1_t">没事时是一张小脸</b><span data-i18n="d1_d">眼睛跟着鼠标转，一分钟不动就闭眼睡觉，空闲 CPU 约 0.1%。</span></div></div>
+        <div class="detail"><div class="v" id="tuck-demo" aria-hidden="true"></div><div><b data-i18n="d2_t">没任务就缩回刘海</b><span data-i18n="d2_d">和系统刘海一样大，鼠标移上去才探出来，绝不抢戏。</span></div></div>
+        <div class="detail"><div class="v" aria-hidden="true" style="align-items:center;font-weight:600" data-i18n="d3_v">全屏</div><div><b data-i18n="d3_t">全屏时不打扰</b><span data-i18n="d3_d">只在需要你批准时才出现，开会共享屏幕也能彻底隐藏。</span></div></div>
+        <div class="detail"><div class="v" aria-hidden="true" style="align-items:center"><img src="icon.png" alt="" style="width:52px;height:52px;border-radius:12px"></div><div><b data-i18n="d4_t">没有刘海也能用</b><span data-i18n="d4_d">住进菜单栏，macOS 26 原生 Liquid Glass，跟随系统深浅色与中英语言。</span></div></div>
       </div>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="eyebrow">支持</div>
-      <h2>15 种编码 Agent，一个刘海全管</h2>
-      <p class="lead">通过各家 CLI 官方的 hooks 获取状态，不读终端输出；在设置里一键安装，卸载原样还原。</p>
+      <div class="eyebrow" data-i18n="ag_eyebrow">支持</div>
+      <h2 data-i18n="ag_h2">15 种编码 Agent，一个刘海全管</h2>
+      <p class="lead" data-i18n="ag_lead">通过各家 CLI 官方 hooks 获取状态，不读终端输出；首次启动向导一键全装，卸载原样还原。</p>
       <div class="agents" id="agents"></div>
     </div>
   </section>
@@ -272,18 +319,18 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     <div class="wrap">
       <div class="get">
         <div>
-          <div class="eyebrow">下载</div>
-          <h2>免费下载 Bangs</h2>
-          <p class="lead">macOS 14 及以上，Apple Silicon。所有数据都存在本机：Bangs 自己只在你主动「检查更新」，或选了「大模型 API」翻译时联网；插件只能访问你批准的域名。</p>
+          <div class="eyebrow" data-i18n="dl_eyebrow">下载</div>
+          <h2 data-i18n="dl_h2">免费下载 Bangs</h2>
+          <p class="lead" data-i18n="dl_lead">macOS 14 及以上，Apple Silicon。所有数据留在本地：无遥测、无云端账号，仅在你主动检查更新或使用自定义大模型 API 翻译时联网。</p>
           <div class="cta" style="justify-content:flex-start">
-            <a class="btn primary" href="https://github.com/Wale-Shi/Bangs-releases/releases/latest">前往下载</a>
+            <a class="btn primary" href="https://github.com/Wale-Shi/Bangs-releases/releases/latest" data-i18n="dl_btn">前往 GitHub Releases 下载</a>
           </div>
         </div>
         <ol class="steps">
-          <li>下载最新的 <code>Bangs-版本号-arm64.zip</code>，解压后把 Bangs.app 拖进「应用程序」。</li>
-          <li>第一次打开如果提示无法验证开发者，到「系统设置 → 隐私与安全性」底部点「仍要打开」。</li>
-          <li>在 Bangs 的设置里，为你用的 CLI 点「安装」。</li>
-          <li>以后的版本在「设置 › 关于与更新」里一键更新，权限不用重新授予。</li>
+          <li data-i18n-html="step_1">下载最新的 <code>Bangs-版本号-arm64.zip</code>，解压后把 Bangs.app 拖进「应用程序」。</li>
+          <li data-i18n="step_2">首次打开如果提示无法验证开发者，到「系统设置 → 隐私与安全性」底部点「仍要打开」。</li>
+          <li data-i18n="step_3">跟着 3 步首次启动引导选好语言、一键安装检测到的 CLI hooks 和需要的工具。</li>
+          <li data-i18n="step_4">后续版本在「设置 › 关于与更新」里一键更新，权限不用重新授予。</li>
         </ol>
       </div>
     </div>
@@ -291,14 +338,123 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 </main>
 
 <footer>
-  <div class="wrap"><span>Bangs · 刘海</span><span>各 CLI 的 logo 是其所有者的商标，这里只用来标明会话属于哪个工具。</span></div>
-  <div class="wrap"><p>下载与更新：<a href="https://github.com/Wale-Shi/Bangs-releases">GitHub Bangs-releases</a></p></div>
+  <div class="wrap"><span data-i18n="foot_brand">Bangs · 刘海</span><span data-i18n="foot_tm">各 CLI 的 logo 是其所有者的商标，这里只用来标明会话属于哪个工具。</span></div>
+  <div class="wrap"><p><span data-i18n="foot_dl">下载与更新：</span><a href="https://github.com/Wale-Shi/Bangs-releases">GitHub Bangs-releases</a></p></div>
 </footer>
 
 <script src="logos.js"></script>
 <script src="notch.js"></script>
 <script>
 (function () {
+  const EN = {
+    hero_h1: 'Your AI Coding<br><span>Control Center</span> in the Notch',
+    hero_lead: 'Running Claude Code, Codex, and Gemini locally and over SSH? Bangs turns your MacBook notch into a live status bar and approval deck — with precise terminal/tmux jump, in-notch Q&A, a local BYOA Bot, and a 5 MB native toolbox.',
+    cta_download: 'Download Free',
+    cta_demo: 'Watch 28s Demo',
+    hero_meta: 'macOS 14+ · Apple Silicon · 5 MB Native Swift · EN / 中文 · 100% On-Device',
+    why_eyebrow: 'Why Bangs',
+    why_h2: 'When you run 3 coding agents at once',
+    pain1_t: 'Tab-hunting across terminals & tmux',
+    pain1_d: 'Constantly switching windows just to see who finished or which step of a plan is running.',
+    pain2_t: 'Blocked silently for 20 minutes',
+    pain2_d: 'You come back only to find an agent waiting on a permission prompt or multiple-choice question.',
+    pain3_t: 'Five separate menu-bar apps',
+    pain3_d: 'Screenshot, pin, clipboard, file search, and translation each eat RAM and never talk to your agents.',
+    glance_eyebrow: 'At a Glance',
+    glance_h2: 'Who is running on the left, status on the right',
+    glance_lead: 'Monochrome and still when idle; color is reserved for moments that need you. Try each state.',
+    st_work_t: 'Working', st_work_d: 'Three animated bars stretching in turn',
+    st_ask_t: 'Waiting for Approval', st_ask_d: 'Turns amber with an optional gentle chime',
+    st_done_t: 'Finished', st_done_d: 'Green check — click to jump straight to its tab or split pane',
+    st_meet_t: 'Meeting Soon', st_meet_d: 'Countdown ring, turning amber in the last 30%',
+    st_load_t: 'Working + High CPU', st_load_d: 'Four load dots, one per 25% utilization',
+    app_eyebrow: 'Deep Agent Workflow',
+    app_h2: 'Approve, answer, and track plans without leaving the notch',
+    app_1: 'File edits preview line-numbered diffs; risky commands (force-push, out-of-project rm, curl | sh, key edits) are lexically flagged.',
+    app_2: 'Answer AskUserQuestion prompts right in the notch — pick options or type a custom reply.',
+    app_3: 'Live TodoWrite / update_plan checklist badge (e.g. 3/5) expands inline to show every step.',
+    app_4: '<kbd>⌥⌘↩</kbd> Allow, <kbd>⌥⌘⌫</kbd> Deny; clicking a session jumps straight to the exact iTerm2, Terminal, tmux pane, or VS Code / Cursor window.',
+    app_5: 'Read-only git diff summary after every turn (<code>+142 −37</code>), plus full-text history search and resume across 7 CLIs.',
+    ssh_eyebrow: 'Remote Development',
+    ssh_h2: 'Agents on SSH servers & containers live in your notch too',
+    ssh_lead: 'No open ports, no cloud relay. Forward ~/.bangs/bangs.sock over native SSH and monitor or approve remote Linux agents right beside local ones.',
+    ssh_1: 'Zero dependencies beyond Python 3 on the remote host; one-click copy install command in Settings.',
+    ssh_2: 'Remote sessions and approval cards carry a host badge and route decisions straight back over SSH.',
+    ssh_3: 'Clicking a remote session focuses the local terminal running that ssh connection, or copies the resume command.',
+    bot_eyebrow: 'Notch Bot',
+    bot_h2: 'Ask your notch anything',
+    bot_lead: 'Press <kbd>⌥⌘K</kbd> to talk to Bot. It thinks with your own local coding agent over ACP (zero extra AI subscription) and sees your sessions, diffs, calendar, and file index.',
+    bot_1: 'Built-in environment check and one-click adapter install; folds into a live symmetric pill while working.',
+    bot_2: 'Optional visible Playwright browser (persistent logins) and background App Control via Accessibility (password fields blocked).',
+    bot_3: 'Editable local SOUL / USER / MEMORY.md files and persistent reminders that pop up in the notch.',
+    bot_4: 'Ask Bot to build a sandboxed JavaScript plugin for Bangs and review its permissions before installing.',
+    tb_eyebrow: 'Expanded Toolbox',
+    tb_h2: 'One 5 MB native app instead of five utilities',
+    tb_lead: 'Enable only what you use; send screenshots, OCR text, files, or clipboard items straight to any running agent. Extendable with JavaScriptCore sandboxed plugins.',
+    t1_t: 'Instant File Search', t1_d: '<kbd>⇧⌘F</kbd> Everything-speed filename search in milliseconds, kept live by FSEvents',
+    t2_t: 'Clipboard History', t2_d: '<kbd>⇧⌘V</kbd> Search, paste, and convert JSON/timestamps/Base64/casing; passwords excluded',
+    t3_t: 'Screenshots & Pins', t3_d: 'Region, window, bidirectional scrolling capture, annotations, and floating pinned images',
+    t4_t: 'On-Device OCR & Tables', t4_d: '<kbd>⌥⇧⌘T</kbd> Apple Vision text and table recognition directly to spreadsheet cells',
+    t5_t: '3-Engine Translation', t5_d: '<kbd>⌥⌘T</kbd> Translate any selection via macOS on-device, LLM API, or your local ACP agent',
+    t6_t: 'DevTools & Plugins', t6_d: 'Bundled JSON/JWT/color/encoding suite plus permission-gated JS plugins',
+    t7_t: 'File Shelf', t7_d: 'Drop files near the notch to hold across spaces or hand off to an agent',
+    t8_t: 'Calendar & Focus', t8_d: 'One-click join for Zoom/Meet/Teams/Feishu; Pomodoro mode silences finished alerts',
+    t9_t: 'Keep-Awake & Battery', t9_d: 'Stay awake until agents finish, MacBook charge limiter, lid-closed mode, and CPU/RAM monitor',
+    det_eyebrow: 'Craft',
+    det_h2: 'Built like a native Mac app should be',
+    d1_t: 'A face when idle', d1_d: 'Eyes follow your cursor and fall asleep after a minute; ~0.1% idle CPU.',
+    d2_t: 'Tucks away cleanly', d2_d: 'Shrinks to the exact hardware notch when nothing runs and peeks out on hover.',
+    d3_v: 'Full Screen', d3_t: 'Respects full screen', d3_d: 'Stays hidden over full-screen apps unless an approval needs you.',
+    d4_t: 'Works without a notch', d4_d: 'Lives in the menu bar with macOS 26 Liquid Glass, dark/light mode, and EN/ZH UI.',
+    ag_eyebrow: 'Supported CLIs',
+    ag_h2: '15 coding agents, one notch',
+    ag_lead: 'Uses each CLI\'s official hooks without scraping terminal output. Connect all detected CLIs in one click during onboarding.',
+    dl_eyebrow: 'Download',
+    dl_h2: 'Download Bangs Free',
+    dl_lead: 'macOS 14+, Apple Silicon. No telemetry, no cloud account — stays 100% local unless you check for updates or use a model API for translation.',
+    dl_btn: 'Download on GitHub Releases',
+    step_1: 'Download the latest <code>Bangs-x.y.z-arm64.zip</code>, unzip, and move Bangs.app to Applications.',
+    step_2: 'On first launch, click "Open Anyway" in System Settings → Privacy & Security if Gatekeeper prompts.',
+    step_3: 'Follow the 3-step onboarding to pick your language, connect detected CLIs, and choose tools.',
+    step_4: 'Update in-app anytime via Settings › About & Updates while keeping all macOS permissions.',
+    foot_brand: 'Bangs',
+    foot_tm: 'CLI logos are trademarks of their respective owners, used solely to identify sessions.',
+    foot_dl: 'Releases & updates: ',
+  };
+
+  const ZH = {};
+  document.querySelectorAll('[data-i18n]').forEach((el) => { ZH[el.dataset.i18n] = el.textContent; });
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => { ZH[el.dataset.i18nHtml] = el.innerHTML; });
+
+  // ?lang=en or ?lang=zh in a shared link wins, then the visitor's last choice, then the browser's language.
+  const store = { get() { try { return localStorage.getItem('bangs_lang'); } catch (e) { return null; } },
+    set(v) { try { localStorage.setItem('bangs_lang', v); } catch (e) { /* private mode */ } } };
+  const asked = new URLSearchParams(location.search).get('lang');
+  let lang = asked === 'en' || asked === 'zh' ? asked : store.get() || ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en');
+  const video = document.getElementById('demo-video');
+  function applyLang(next) {
+    lang = next === 'en' ? 'en' : 'zh';
+    store.set(lang);
+    // The demo video has its own Chinese and English cuts; swap only when the language changed, so it does not restart.
+    const clip = lang === 'en' ? 'bangs-demo-en.mp4' : 'bangs-demo.mp4';
+    if (video.getAttribute('src') !== clip) {
+      const playing = !video.paused;
+      video.setAttribute('poster', lang === 'en' ? 'demo-poster-en.jpg' : 'demo-poster.jpg');
+      video.setAttribute('src', clip);
+      if (playing) video.play().catch(() => {});
+    }
+    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+    document.title = lang === 'en' ? 'Bangs — AI Coding Control Center in Your MacBook Notch' : 'Bangs 刘海 — MacBook 刘海里的 AI 编码控制中心';
+    document.getElementById('lang-zh').setAttribute('aria-pressed', String(lang === 'zh'));
+    document.getElementById('lang-en').setAttribute('aria-pressed', String(lang === 'en'));
+    const dict = lang === 'en' ? EN : ZH;
+    document.querySelectorAll('[data-i18n]').forEach((el) => { if (dict[el.dataset.i18n] != null) el.textContent = dict[el.dataset.i18n]; });
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => { if (dict[el.dataset.i18nHtml] != null) el.innerHTML = dict[el.dataset.i18nHtml]; });
+  }
+  document.getElementById('lang-zh').addEventListener('click', () => applyLang('zh'));
+  document.getElementById('lang-en').addEventListener('click', () => applyLang('en'));
+  applyLang(lang);
+
   const B = Bangs, NOTCH = 185;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const { clamp, lerp, ease, phase } = B;
@@ -312,33 +468,33 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   // The hero: a loop through what the notch does, sixteen seconds round.
   const hero = document.getElementById('hero-notch'), heroState = document.getElementById('hero-state');
   function heroFrame(time) {
+    const en = lang === 'en';
     const u = fit(2, (window.innerWidth - 40) / 488);
     const t = time % 16;
     const opening = (a, b, c, d) => t < a || t >= d ? 0 : t < b ? pop(phase(t, a, b) * 1.4) : t < c ? 1 : 1 - ease(phase(t, c, d));
     let o = { u, t, side: 26 }, label = '';
     let status = { activity: 'working' };
-    if (t < 3) label = '<b>Claude Code</b> 在跑，还有 1 个会话';
-    if (t >= 3 && t < 6.2) { status = { activity: 'asking' }; label = '<b>Claude Code</b> 想执行命令，等你批准'; }
-    if (t >= 6.2 && t < 9) { status = { activity: 'working', meeting: lerp(0.5, 0.2, phase(t, 6.4, 9)) }; label = '在跑，<b>还有几分钟开会</b>'; }
-    if (t >= 9 && t < 12) { status = { activity: 'done' }; label = '<b>Claude Code</b> 跑完了'; }
+    if (t < 3) label = en ? '<b>Claude Code</b> is working (+1 session)' : '<b>Claude Code</b> 在跑，还有 1 个会话';
+    if (t >= 3 && t < 6.2) { status = { activity: 'asking' }; label = en ? '<b>Claude Code</b> wants permission to run a command' : '<b>Claude Code</b> 想执行命令，等你批准'; }
+    if (t >= 6.2 && t < 9) { status = { activity: 'working', meeting: lerp(0.5, 0.2, phase(t, 6.4, 9)) }; label = en ? 'Working, <b>meeting in a few minutes</b>' : '在跑，<b>还有几分钟开会</b>'; }
+    if (t >= 9 && t < 12) { status = { activity: 'done' }; label = en ? '<b>Claude Code</b> finished' : '<b>Claude Code</b> 跑完了'; }
     o.left = B.logo(u, 'claude', 1); o.right = B.status(u, t, status);
     const ap = opening(3.4, 4.0, 5.8, 6.2), fin = opening(9.3, 9.9, 11.6, 12);
     if (ap > 0) {
       Object.assign(o, { width: lerp(NOTCH + 52, 460, ap), openHeight: 98 * ap, contentOpacity: clamp((ap - 0.6) / 0.4) * (t < 5.8 ? 1 : 0),
-        content: B.approvalCard(u, { agent: 'Claude Code', project: 'my-app', command: 'rm -rf dist && npm run build', pressed: t > 5.1 && t < 5.45 }) });
+        content: B.approvalCard(u, { en, agent: 'Claude Code', project: 'my-app', command: 'rm -rf dist && npm run build', pressed: t > 5.1 && t < 5.45 }) });
     }
     if (fin > 0) {
       Object.assign(o, { width: lerp(NOTCH + 52, 420, fin), openHeight: 86 * fin, contentOpacity: clamp((fin - 0.6) / 0.4) * (t < 11.6 ? 1 : 0),
-        content: B.finishedCard(u, { agent: 'Claude Code', project: 'my-app', message: '测试全部通过，已经提交。' }) });
+        content: B.finishedCard(u, { en, agent: 'Claude Code', project: 'my-app', message: en ? 'All tests pass and changes are committed.' : '测试全部通过，已经提交。' }) });
     }
     if (t >= 12) {
-      // Nothing running: Bangs' face looks at your pointer (or round the room).
       const rect = hero.getBoundingClientRect();
       const fx = rect.left + (6 + 13) * u, fy = rect.top + 16 * u;
       const target = pointer || [fx + Math.cos(t * 1.7) * 400, fy + 120 + Math.sin(t * 1.3) * 80];
       const dx = target[0] - fx, dy = target[1] - fy, d = Math.max(1, Math.hypot(dx, dy)), reach = Math.min(1, d / 400);
       o.left = B.face(u, [dx / d * reach * 5, dy / d * reach * 3]); o.right = '';
-      label = '没事时，<b>它看着你</b>';
+      label = en ? 'When idle, <b>it watches your cursor</b>' : '没事时，<b>它看着你</b>';
     }
     hero.innerHTML = B.island(o);
     heroState.innerHTML = label;
@@ -369,21 +525,30 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 
   // The Bot: a 12-second loop, the pill while it looks, then the reply coming in.
   const botBox = document.getElementById('bot-notch');
-  const REPLY = '现在有 3 个会话：web-app 在等你批准 npm install；Codex 跑完了，改了 5 个文件（+341 −23）。';
   function botFrame(time) {
+    const en = lang === 'en';
+    const reply = en
+      ? '3 sessions active: web-app is waiting to approve npm install; Codex finished editing 5 files (+341 −23).'
+      : '现在有 3 个会话：web-app 在等你批准 npm install；Codex 跑完了，改了 5 个文件（+341 −23）。';
     const box = botBox.parentElement.getBoundingClientRect();
     const t = reduce ? 9 : time % 12;
     const u = fit(1.5, box.width / 480);
     const opening = (a, b, c, d) => t < a || t >= d ? 0 : t < b ? pop(phase(t, a, b) * 1.4) : t < c ? 1 : 1 - ease(phase(t, c, d));
     const bo = opening(3.2, 3.8, 11.2, 11.8);
-    const doing = t < 1.2 ? '在想…' : t < 2.2 ? '读取会话…' : '查看改动…';
+    const doing = en
+      ? (t < 1.2 ? 'Thinking…' : t < 2.2 ? 'Reading sessions…' : 'Checking diffs…')
+      : (t < 1.2 ? '在想…' : t < 2.2 ? '读取会话…' : '查看改动…');
     const p = B.botPill(u, t, { doing, seconds: Math.floor(t) });
     let o = { u, t, side: 92, left: p.left, right: p.right };
     if (bo > 0) {
-      const shown = clamp(phase(t, 4.0, 6.0)) * [...REPLY].length;
+      const shown = clamp(phase(t, 4.0, 6.0)) * [...reply].length;
       o = { u, t, width: lerp(NOTCH + 184, 440, bo), openHeight: 212 * bo, contentOpacity: clamp((bo - 0.6) / 0.4) * (t < 11.2 ? 1 : 0),
-        content: B.tabBar(u, 'bot', 'Bot') + `<div style="height:${12 * u}px"></div>` + B.botConversation(u, t, { question: 'Agent 们现在都在干嘛？',
-          tools: { done: true, text: '用了 2 个工具 · 2s' }, reply: REPLY, shown, chips: [['claude', 'web-app', '等你批准', B.C.warn], ['codex', 'Bangs', '完成']], chipsOpacity: clamp(phase(t, 6.0, 6.4)) }) };
+        content: B.tabBar(u, 'bot', 'Bot') + `<div style="height:${12 * u}px"></div>` + B.botConversation(u, t, {
+          question: en ? 'What are my agents doing?' : 'Agent 们现在都在干嘛？',
+          tools: { done: true, text: en ? 'Used 2 tools · 2s' : '用了 2 个工具 · 2s' },
+          reply, shown,
+          chips: [['claude', 'web-app', en ? 'Waiting' : '等你批准', B.C.warn], ['codex', 'Bangs', en ? 'Done' : '完成']],
+          chipsOpacity: clamp(phase(t, 6.0, 6.4)) }) };
     }
     botBox.innerHTML = B.island(o);
   }
