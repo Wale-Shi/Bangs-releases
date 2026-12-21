@@ -2,8 +2,18 @@
 
 <h1 align="center">Bangs</h1>
 
-<p align="center">躲在 MacBook 刘海里，替你盯着本机所有在跑的编码 Agent。<br>
-Lives in your MacBook's notch and keeps an eye on every coding agent running on your Mac.</p>
+<p align="center">躲在 MacBook 刘海里，替你盯着本机所有在跑的编码 Agent，支持多 Bot 协作、实时语音看屏与手机远程可视化遥控。<br>
+Lives in your MacBook's notch — monitors every coding agent on your Mac, with multi-Bot collaboration, real-time voice &amp; screen guidance (Bangs Live), and direct mobile remote control.</p>
+
+<p align="center">
+  <a href="https://github.com/Wale-Shi/Bangs-releases/releases/latest"><strong>下载 macOS 版（Apple Silicon）</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/Wale-Shi/Bangs-releases/releases/latest/download/Bangs-android.apk"><strong>下载 Android 伴侣 APK（~1.5 MB）</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://bangs.bearich.top/">官网</a>
+  &nbsp;·&nbsp;
+  <a href="#安装与下载">安装说明</a>
+</p>
 
 <p align="center"><img src="assets/status-icon.png" alt="Bangs 的状态图标：空闲、运行中、一个跑完、待审批、完成、快开会了、防休眠"></p>
 
@@ -78,10 +88,35 @@ Agent 要执行命令或改文件时，刘海弹出具体内容和「拒绝 / �
 - **改一下再问**：鼠标移到回答上可以拷贝、重新生成；移到你最后一条消息上可以编辑，输入框为空时按 ↑ 也行。
 - **选模型**：点标签页顶部名字旁的 ⌄，或在设置 › Bot 里选它提供的模型；列表在 Agent 第一次运行后出现，选好的模型按 Agent 分别记住。
 - **看得到 Bangs 看到的**：Bangs 给 Bot 的 Agent 一组工具（`bangs-mcp`）：各会话的状态、最近回复和上一轮的改动，今天剩下的日程，文件搜索的索引；剪贴板历史要你在设置里打开才给读。这些都由 Bangs 在本机读给它。
+- **用浏览器**（设置 › Bot 里打开）：Bot 打开一个你看得见的浏览器窗口，查网页、点按钮、填表（Microsoft 开源的 Playwright MCP，通过网页的无障碍信息操作，不靠猜截图）。它有自己的浏览器资料，在里面登录过的网站下次还在；要登录、付款或提交重要表单时，它会先停下问你。需要 Node.js 和 Google Chrome，第一次用时 npx 会从 npm 下载 Playwright。
+- **操作 App**（设置 › Bot 里打开，需要辅助功能权限）：Bot 能看到 App 的窗口（界面元素和截图），在里面按按钮、填文字、按快捷键，尽量在后台进行，不抢你的鼠标和键盘焦点。每个 App 第一次操作前都会问你，只在这次对话里有效；操作时刘海显示「正在操作 某 App」，窗口上方有「停止」。密码管理器、钥匙串和系统设置不让它碰，也不会往密码框里输入。
 - **默认已授权**：Agent 要执行命令、改文件时直接允许，标签页顶部有个盾牌表示这一点；看起来危险的操作（删除家目录、`curl … | sh`、改密钥等）仍在对话里弹出和审批卡同样的卡片问你。在设置 › Bot › 授权里关掉后，每次都问。Bot 想替你给某个会话发话时，总是先把原文给你看，你同意才粘贴进那个终端，并且不按回车。
 - **名字、性格和记忆**：在设置 › Bot 里给它起名字，并直接编辑它的性格、关于你和记忆（存在 `~/.bangs/bot/` 的 `SOUL.md`、`USER.md`、`MEMORY.md`，改完自动保存）。每个新会话开头读给 Bot；你让它记住什么，它会自己写进去。
 - **提醒**：「20 分钟后提醒我解冻三文鱼」「工作日每天 9:50 提醒我站会」——Bot 通过 Bangs 设提醒（一次性的几分钟后或某个时间，或每天、工作日、每周几重复），由 Bangs 保存、到点在刘海里弹出卡片并响一声，可以「10 分钟后再提醒」。Agent 退出、Bangs 重启都不会丢；Bangs 没开着时错过的，下次启动补上并标明晚了多久。还没到点的提醒在 Bot 标签页顶部的 ⏰ 里（选一个取消），今天的也列在日程标签页。
+- **多 Bot 协作与互相 `@`**：可以在设置 › Bot 里创建多个不同职责的 Bot（例如「前端」「后端」「调研」），每个 Bot 可选绑定固定工作目录或作为通用助手，各自拥有独立的 `SOUL.md` 和 `MEMORY.md` 并共享 `USER.md`。在任意对话里直接 `@handle` 就能派发或转交任务，Bot 之间也可通过 MCP（`list_bots` / `message_bot`）自动互相通信接力。
 - **对话会保存**：关掉刘海、退出 Bangs、重启 Mac，对话都还在，下次接着说（Agent 能接回原来的会话就接回，否则带上前面说过的话重新开始）。右上角的按钮开始新对话，之前的对话在旁边的时钟里，选一个就回去。对话只存在这台 Mac 上，最多保留 50 个，设置 › Bot 里可以全部删除；在那里也可以改工作目录。
+
+### Bangs Live（实时语音看屏助手）
+
+按 `⌥⌘L` 在刘海里直接开启实时语音看屏助手——纯 Swift 原生 WebSocket 实现，无需 Python 或额外插件，填入你自己的 **OpenAI Realtime API** 或 **Google Gemini Live API** Key（存在 macOS 系统钥匙串）即可开聊：
+
+- **全双工语音对话与随时打断**：内置硬件回声消除（AEC），说话自然、随时开口打断，支持切换 AirPods 等音频设备自动恢复；不方便说话时也能直接打字提问。
+- **桌面高亮画圈引导**：支持在屏幕上直接画出半透明发光高亮框和提示标签（`screen_guide`），不抢焦点、不接管鼠标，在多显示器下自动对齐当前屏幕。
+- **直连编码 Agent 与多 Bot**：可直接用语音询问 Claude Code / Codex 等会话进度、批复普通审批，或直接语音派发任务给任意 Bot。
+- **隐私与安全默认收紧**：默认关闭「共享屏幕」和「操控模式」（仅安全引导）；截屏使用应用级过滤自动排除 Bangs 自身窗口及密码管理器、钥匙串、系统设置等敏感应用；高危审批禁止语音直接放行；开启操控模式后随时可双击 `Esc` 急停。
+
+### 手机伴侣 & 远程可视化语音遥控（Android 原生 + iPhone PWA）
+
+在设置 › 手机伴侣 开启本地桥接服务（默认关闭，仅监听局域网 / Tailscale，零云端中转），即可用手机随时盯紧并操控你的 Mac：
+
+- **原生 Android 伴侣 App**（[`Bangs-android.apk`](https://github.com/Wale-Shi/Bangs-releases/releases/latest/download/Bangs-android.apk)，仅 ~1.5 MB）：Kotlin + Jetpack Compose 原生打造，支持局域网 mDNS 自动发现 Mac 与二维码 10 秒配对；适配 Android 15 前台服务保活，审批提醒秒级直达通知栏（锁屏自动脱敏，通知栏「允许」需解锁确认）。
+- **iPhone 免安装使用**：iPhone 相机扫码直接在 Safari 打开自带 PWA，点击「分享 → 添加到主屏幕」即可全屏使用。
+- **远程可视化触控与键盘操控**（需在 Mac 端显式开启「允许手机远程看屏与操控」，默认关闭）：
+  - 仅在手机停留在「遥控」页时按需推流 Mac 实时画面（支持 2 FPS 省流 / 5 FPS 流畅、多显示器切换、横竖屏自适应），离开页面或切后台立即停流，平时零开销。
+  - 同时提供**直点模式**（点按即点击、长按右键）、**触控板虚拟光标模式**（单指滑光标 + 拇指左键/双击/右键/滚动，小屏也能精准点小按钮）以及 **1×–3.5× 双指缩放平移**。
+  - 内置中英文/Emoji 远程键盘与常用 macOS 快捷键栏（`↵`、`Esc`、`Tab`、`⌘C`/`⌘V`/`⌘Z`/`⌘W`/`⌘Tab`、方向键），硬拦截 Bangs 自身面板、密码管理器及锁屏/注销/强退组合键；Mac 锁屏时自动暂停画面并提示。
+- **手机端语音遥控 Mac（接入 Bangs Live）**：在手机「遥控」页实时画面下方直接开启语音，使用手机麦克风（硬件回声消除 + 支持蓝牙耳麦/免提）通过 Mac 的 Bangs Live 引擎实时指挥电脑，API Key 永不离开 Mac 钥匙串。默认「**按住说话**」对讲机省钱模式，可一键切换「**自由通话**」，内置 **3 分钟静音自动挂断 + 30 分钟时长上限 + 切后台/断线自动停止** 防误烧费用。
+- **会话审批与多 Bot 同步**：外出配合 Tailscale 即可远程查看所有编码 Agent 进度、查看代码 diff、二次确认审批高危操作、切换多个 Bot 对话及一键切换 Mac 防休眠。
 
 ### 插件（预览）
 
@@ -93,7 +128,7 @@ Agent 要执行命令或改文件时，刘海弹出具体内容和「拒绝 / �
 - 界面只能用固定的组件（列表、行、按钮、输入框……），由 Bangs 按自己的样式画，插件不能指定颜色。
 - **内置插件「开发者工具」**：设置 › 插件 › 内置插件 里一键安装（同样先看权限卡片）。装好后刘海里多一个「开发者工具」标签页（排在自带的标签页后面，右下角有个绿点），上面一排切换：JSON 格式化、JWT 解码、时间戳换算、Base64 编解码、URL 编解码、颜色换算。粘贴进去下面就出结果，点按钮或一行就复制；粘贴的东西更像另一个工具的输入时（比如在 JSON 里粘了一个 JWT），会提示换过去。每个工具的输入各自记住，换标签页、重开 Bangs 都还在。另外，剪贴板里出现对应的内容时条目上多一个按钮，Bot 也能调用这些工具；都只在本机计算，不联网，只申请「写剪贴板」。
 - **让 Bot 做插件**：跟 Bot 说「做个插件，……」。它会读 Bangs 附带的 API 说明和内置插件，把插件写进 `~/.bangs/plugins/<id>/`，再用 `plugin_check` 检查；没问题时 Bangs 在设置 › 插件 里弹出批准卡片，你点了安装才会加载。
-- 这一版还不支持：提醒（`notify`）、给会话发消息、读文件、跑命令、Routine 触发和剪贴板自动转换。API 说明随 App 附带（`Bangs.app/Contents/Resources/PluginAPI`）。
+- 这一版还不支持：提醒（`notify`）、给会话发消息、读文件、跑命令、Routine 触发和剪贴板自动转换。API 草案见 `design/bot/plugin-api/`。
 
 ### 刘海里的工具箱
 
@@ -103,6 +138,7 @@ Agent 要执行命令或改文件时，刘海弹出具体内容和「拒绝 / �
 - **剪贴板历史**：⇧⌘V 打开，直接打字搜索，回车粘贴到前台 App（需要辅助功能权限，没有就只复制），⌘1–9 快速粘贴，⌘P 置顶。能识别文字、链接、代码、颜色、图片、文件。密码管理器标记的内容不保存；默认保留 500 条、30 天，只存在本机。
 - **剪贴板转换**：选中一条文字，下方按内容给出能做的转换，右键也有：JSON 格式化或压缩（键的顺序不变）、时间戳和日期互转（秒和毫秒都认）、Base64 和 URL 编解码、`user_name` / `userName` / `UserName` / `user-name` 互换。结果作为新的一条复制，原来那条不动。
 - **截图**：选区、窗口、滚动截图。每块屏幕都能框，拖动时显示尺寸；截图进行中再按一次截图快捷键就取消。滚动截图在框选后上下或左右滚动页面即可，自动拼成长图或宽图；滚过头往回滚不会重复，从页面中间开始也可以往上滚，把上面的内容一起拼进来。手不稳时按住空格锁定方向（和别的用法冲突时，可以在设置 › 截图与识字里换成别的键，单独一个 ⌥ 也行）：横着滚就只左右动、竖着滚就只上下动，上下一抖也不会错位；回车完成，esc 取消（需要辅助功能权限）。截完自动复制到剪贴板，刘海里可以存到桌面或放进中转站；也可以每次同时存到桌面或下载（重名时自动编号，不会覆盖）。Bangs 自己留的截图文件保留 7 天，放进中转站的不删。每种截图都可以设快捷键。
+- **钉图**：框选一块屏幕钉在原处，浮在所有窗口上，对照着写代码、抄数值都方便；截图后的刘海、剪贴板历史里的图片（右键）也能钉，或者用快捷键把剪贴板里的图片钉出来。拖动移动，滚轮或双指捏合缩放，右键可复制、存到桌面、恢复原始大小、调透明度、一次关掉全部；双击或 esc 关闭。钉图和刘海一样不会出现在截图里。「截图并钉住」和「钉住剪贴板图片」都可以设快捷键。
 - **截图识字**：⌥⇧⌘T 框选一块屏幕（只框一行字也行），上面的文字直接复制出来；用 Apple 的本地文字识别，中英文都认，不联网。一段文章会合成整段，代码和列表保留换行；刘海里显示识别结果，可以改一下再复制。
 - **划词翻译**：在任何 App 里选中文字，按 ⌥⌘T，译文显示在刘海里：可以复制、朗读、发给 Agent，选在输入框里时还能「替换原文」（适合把自己写的回复翻成英文再发）。默认别的语言都翻成简体中文、简体中文翻成英文，刘海里点目标语言可以临时换一种，设置 › 翻译里可以改。三种翻译方式，在设置 › 翻译里选，刘海里点右上角的名字也能临时换：
   - **macOS 本机翻译**（默认，需要 macOS 15 或更新版本）：第一次用某两种语言时先在设置 › 翻译里点「下载…」，语言包由 macOS 下载；之后完全在本机翻译，不联网。
@@ -123,7 +159,7 @@ Agent 要执行命令或改文件时，刘海弹出具体内容和「拒绝 / �
 - **全屏时不打扰**：全屏 App 里只在需要审批时出现，用快捷键仍可调出列表。
 - **随叫随到**：默认 ⌥⌘B 在任何地方展开或收起，可以在设置里换成别的组合或关掉。
 - **没有刘海也能用**：没有刘海的 Mac，或合盖接外接显示器时，Bangs 住进菜单栏。点一下图标，下方弹出跟随系统浅色、深色的毛玻璃面板，审批和完成提醒也从这里弹出。有刘海的 Mac 也可以在设置里改成放在菜单栏。
-- **只在本机**：所有数据都存在本机。Bangs 自己只在两种情况下联网：你主动打开的「检查更新」，它只向 GitHub 请求最新版本号；你把翻译方式设成「大模型 API」时，选中要翻译的文字发到你填的地址。Bot 和「本机 Agent」翻译用的是你选的 Agent，它们按自己的方式联网；你安装的插件只能访问它声明、经你批准的域名。
+- **只在本机**：所有数据都存在本机，零遥测、零云端中转。Bangs 自己只在你主动开启的功能下产生网络通信：① 主动触发的「检查更新」（仅请求 GitHub 最新版本）；② 选择「大模型 API」翻译时发送待翻译文本到你填写的地址；③ 主动开启「手机伴侣」时仅在本机局域网 / Tailscale 监听（远程看屏与手机语音还需单独开启「允许手机远程看屏与操控」；公共 Wi-Fi 建议配合 Tailscale 加密）；④ 主动开启「Bangs Live」时直连你配置的 OpenAI / Gemini 实时接口。Bot 和「本机 Agent」翻译使用你选的 Agent，插件只能访问你批准过的域名。
 
 ## 支持 15 种编码 Agent
 
@@ -133,7 +169,15 @@ Agent 要执行命令或改文件时，刘海弹出具体内容和「拒绝 / �
 
 右侧这几个 CLI 的 hooks 只能在「每次调用工具前」拦截，没法只在它真要问你时介入，所以 Bangs 只提醒你「去终端确认」并帮你跳过去；pi 和 omp 本身不询问权限，只显示状态。Hermes 的审批事件只能旁观，同样提醒你回终端确认。
 
-## 下载与安装
+## 安装与下载
+
+| 平台 | 下载地址 | 说明 |
+|---|---|---|
+| **macOS（Apple Silicon，macOS 14+）** | [下载最新版 `Bangs-<版本>-arm64.zip`](https://github.com/Wale-Shi/Bangs-releases/releases/latest) | 解压后将 `Bangs.app` 拖入「应用程序」 |
+| **Android 伴侣 App（Android 8.0+）** | [直接下载 `Bangs-android.apk`（~1.5 MB）](https://github.com/Wale-Shi/Bangs-releases/releases/latest/download/Bangs-android.apk) | 原生客户端，扫码配对 Mac，支持后台审批、远程看屏操控与语音遥控 |
+| **iPhone / iPad（PWA）** | 无需下载安装包 | Mac 开启「手机伴侣」后用相机扫码，在 Safari 点击「分享 → 添加到主屏幕」 |
+
+### macOS 首次安装步骤
 
 1. 从 [Releases](https://github.com/Wale-Shi/Bangs-releases/releases/latest) 下载 `Bangs-<版本>-arm64.zip`，解压后把 `Bangs.app` 拖进「应用程序」。
 2. 安装包还没有经过 Apple 公证，首次打开会被拦下：在「系统设置 → 隐私与安全性」底部点「仍要打开」，或运行
@@ -179,15 +223,18 @@ Bangs 通过各 CLI 官方的 hooks 获取会话状态，不读终端输出：
 - 插件在 `Bangs.app/Contents/Helpers/bangs-plugins` 里运行，Bangs 用到插件时才启动它，通过标准输入输出一行一个 JSON 通信；插件的每次 `bangs.*` 调用都由 Bangs 按 `plugin.json` 的权限检查后代办。批准记录在 `~/Library/Application Support/Bangs/plugins.json`，插件自己的存储在同目录的 `plugin-data/`，密钥在钥匙串（「Bangs 插件 <id>」）。
 - 所有数据只在本机；Bangs 只在你主动打开的「检查更新」，和你选了「大模型 API」翻译时联网（发到你填的地址）。你安装的插件只能访问它声明、你批准过的域名。
 
+
 ## English
 
 Bangs ("刘海", the notch's nickname in Chinese, is *bangs* in English) turns the MacBook notch into a status light for every coding agent on your Mac: Claude Code, Codex, Gemini CLI, Qwen Code, OpenCode, GitHub Copilot CLI, Cursor, Factory Droid, Kiro, CodeBuddy, Qoder, Qoder CN, pi, omp and Hermes Agent.
 
 **One icon tells you everything.** Inspired by the iPhone Duo's combined signal, Wi-Fi and battery icon, Bangs folds the state of all your agents into a single glyph beside the notch: an open ring shows what the agents are doing (a bright arc runs round it while they work, it fills when a turn ends, turns orange when one needs your approval, and counts down before a meeting); Bangs' face in the middle sleeps when nothing runs and looks around while agents work; and a dot per session sits in the ring's gap: pulsing while running, orange while waiting for you, green once finished. Colour is kept for the moments that need you; everything else is monochrome and still. In the notch itself Bangs speaks more directly: the agent that matters most on the left (with a count of the other sessions), and on the right three bars stretching in turn while it works, orange when it waits for you, a green tick when it is done; a meeting's countdown ring and four load dots join them when there is a meeting or a load to show.
 
-Click it to see every session and jump to its terminal, or search every past session of Claude Code, Codex, Gemini CLI, CodeBuddy, OpenCode, pi and omp (titles, prompts, replies, commands, session IDs) and resume one in a new terminal window. When an agent asks for permission, allow or deny it right in the notch, or from any app with ⌥⌘↩ / ⌥⌘⌫ (held only while a request waits). File edits show as a diff with line numbers (Claude Code's Edit/Write, Codex's apply_patch and the like), and risky requests are flagged with the reason: a force push, deleting outside the project, `curl | sh`, `sudo`, editing keys. Commands are read word by word as the shell would, so a quoted `rm -rf /` is not flagged, and a dangerous request can only be allowed with a click. If you turn it on, "allow for this session" stops asking about the same kind of request for the rest of a session, narrowly scoped (a program and its subcommand, edits inside the project, a tool by name) and never for anything flagged. The session list shows how much of each CLI's 5-hour and weekly limits is used and how full each session's context is (Codex from its own logs; Claude Code through an opt-in relay of its status line that keeps your own status line), and when a turn ends in a git checkout, what it changed (`+142 −37`), with a diff per file. Screenshots, recognized text, shelf files and clipboard items can be sent to an agent: pasted into its terminal, without pressing Return. Open it and it is also a toolbox: Everything-style file search by name (⇧⌘F, results in milliseconds, kept current with FSEvents; home folder by default, the whole disk optionally), clipboard history (⇧⌘V) with one-click developer conversions (JSON, timestamps, Base64, URL encoding, naming styles), region, window and scrolling screenshots (down, back up, or sideways), on-device text recognition (⌥⇧⌘T), select-to-translate (⌥⌘T: the selection in any app, translated in the notch, to copy, read aloud, send to an agent or write back over the selection; by macOS's own on-device translation, by a model at an OpenAI-compatible or Anthropic API address you give, or by a coding agent on your Mac over the Agent Client Protocol), a focus timer that keeps finished agents from interrupting you, a file shelf, meeting reminders, keep-awake and system load. On a Mac without a notch it lives in the menu bar as a native, light-or-dark panel, and ⌥⌘B opens it from anywhere. It works through each CLI's official hooks, which you install from Bangs' settings (only Bangs' own entries are added, with a backup); if Bangs is not running, the hook exits silently. Nothing leaves your Mac, except the update check you turn on and, if you choose a model API for translation, the text you translate, sent to the address you gave.
+Click it to see every session and jump to its terminal, or search every past session of Claude Code, Codex, Gemini CLI, CodeBuddy, OpenCode, pi and omp (titles, prompts, replies, commands, session IDs) and resume one in a new terminal window. When an agent asks for permission, allow or deny it right in the notch, or from any app with ⌥⌘↩ / ⌥⌘⌫ (held only while a request waits). File edits show as a diff with line numbers (Claude Code's Edit/Write, Codex's apply_patch and the like), and risky requests are flagged with the reason: a force push, deleting outside the project, `curl | sh`, `sudo`, editing keys. Commands are read word by word as the shell would, so a quoted `rm -rf /` is not flagged, and a dangerous request can only be allowed with a click. If you turn it on, "allow for this session" stops asking about the same kind of request for the rest of a session, narrowly scoped (a program and its subcommand, edits inside the project, a tool by name) and never for anything flagged. The session list shows how much of each CLI's 5-hour and weekly limits is used and how full each session's context is (Codex from its own logs; Claude Code through an opt-in relay of its status line that keeps your own status line), and when a turn ends in a git checkout, what it changed (`+142 −37`), with a diff per file. The Bot in the notch can also, if you turn them on, use a browser you can watch (Playwright MCP) and operate your apps through Accessibility, in the background where it can, asking once per app and conversation, with a stop button over the app while it works. Screenshots, recognized text, shelf files and clipboard items can be sent to an agent: pasted into its terminal, without pressing Return. Open it and it is also a toolbox: Everything-style file search by name (⇧⌘F, results in milliseconds, kept current with FSEvents; home folder by default, the whole disk optionally), clipboard history (⇧⌘V) with one-click developer conversions (JSON, timestamps, Base64, URL encoding, naming styles), region, window and scrolling screenshots (down, back up, or sideways), screenshots or clipboard images pinned over every window (drag, scroll to zoom, set the opacity), on-device text recognition (⌥⇧⌘T), select-to-translate (⌥⌘T: the selection in any app, translated in the notch, to copy, read aloud, send to an agent or write back over the selection; by macOS's own on-device translation, by a model at an OpenAI-compatible or Anthropic API address you give, or by a coding agent on your Mac over the Agent Client Protocol), a focus timer that keeps finished agents from interrupting you, a file shelf, meeting reminders, keep-awake and system load. On a Mac without a notch it lives in the menu bar as a native, light-or-dark panel, and ⌥⌘B opens it from anywhere. It works through each CLI's official hooks, which you install from Bangs' settings (only Bangs' own entries are added, with a backup); if Bangs is not running, the hook exits silently. Nothing leaves your Mac, except the update check you turn on and, if you choose a model API for translation, the text you translate, sent to the address you gave.
 
 Press ⌥⌘K to ask the **Bot**: a personal assistant in the notch that thinks with a coding agent already on your Mac (Claude Code, Codex, Antigravity or Qoder over the Agent Client Protocol, with its own login and the model you pick; any other ACP agent as a custom command). Name it, and shape it with `SOUL.md`, `USER.md` and `MEMORY.md` in `~/.bangs/bot/`, which it reads at the start of each session and updates when you ask it to remember something. By default it lets its agent act without asking, except for what looks dangerous; Settings › Bot turns that off. Through Bangs' MCP server (`bangs-mcp`) it can see your sessions and their last changes, today's meetings, the file index and, if you allow it, the clipboard history; it always asks before pasting anything into a session.
+
+**Multi-Bot Collaboration, Bangs Live & Mobile Remote Control.** Create multiple named Bots with optional per-Bot working directories and collaborate across them via `@handle` mentions and MCP (`list_bots` / `message_bot`). Press `⌥⌘L` for **Bangs Live** — a pure-Swift real-time voice & screen guidance assistant powered by your own OpenAI Realtime or Google Gemini Live API key (stored in macOS Keychain), featuring full-duplex voice, on-screen highlight boxes, voice Agent/Bot control, and strict privacy defaults. Enable **Mobile Companion** to pair the native **Android Companion App** ([download `Bangs-android.apk`](https://github.com/Wale-Shi/Bangs-releases/releases/latest/download/Bangs-android.apk), ~1.5 MB) or iPhone Safari PWA directly over LAN or Tailscale (zero cloud relay): receive instant lock-screen-safe approval alerts, monitor sessions & Bots, and — when explicitly enabled on Mac — control your Mac visually with live screen preview (Direct Tap / Trackpad Cursor / Zoom & Pan + Remote Keyboard) and mobile-proxied Bangs Live voice control.
 
 **Plugins** (preview) add a notch tab, actions on clipboard items and tools for the Bot, written in JavaScript: a folder in `~/.bangs/plugins/` with a `plugin.json` that declares where it shows up and what it may touch. Nothing runs until you approve it on the install card, and an update that asks for more stops until you approve again. Plugins run in a separate `bangs-plugins` process (the system's JavaScriptCore, one context per plugin, nothing but a `bangs` object), loaded on first use and gone after five idle minutes; everything they do outside JavaScript is done by Bangs after checking their permissions. They may reach only the https hosts they declare, and a single switch in Settings turns plugin networking off.
 
